@@ -1,0 +1,2293 @@
+{
+  "protocol": "hypodoc.fixture-manifest/v1",
+  "registry_digest": "sha256:159c5ea0f86efdc31c3d5005f1e7ebeafe5e795dec35eb822518f341d50f9768",
+  "cases": [
+    {
+      "id": "m1-canonical-question",
+      "input": "m1/canonical/question.md",
+      "mode": "canonical",
+      "expected_exit_code": 0,
+      "expected_result": "m1/expected/canonical-question.json"
+    },
+    {
+      "id": "m1-compatibility-question-style-text",
+      "input": "m1/compatibility/question-style-text.md",
+      "mode": "compatibility",
+      "expected_exit_code": 0,
+      "expected_result": "m1/expected/compatibility-question.json"
+    },
+    {
+      "id": "m1-unknown-directive",
+      "input": "m1/negative/unknown-directive.md",
+      "mode": "canonical",
+      "expected_exit_code": 1,
+      "expected_result": "m1/expected/diagnostics.json#unknown_directive"
+    },
+    {
+      "id": "m3-canonical-metadata-profile",
+      "input": "m3/canonical/metadata-profile.md",
+      "mode": "canonical",
+      "expected_exit_code": 0,
+      "expected_result": "expected/m3/canonical-metadata-note.json"
+    },
+    {
+      "id": "m3-canonical-question",
+      "input": "m3/canonical/question.md",
+      "mode": "canonical",
+      "expected_exit_code": 0,
+      "expected_result": "expected/m3/canonical-question.json"
+    },
+    {
+      "id": "m3-canonical-figure",
+      "input": "m3/canonical/figure.md",
+      "mode": "canonical",
+      "expected_exit_code": 0,
+      "expected_result": "expected/m3/canonical-figure.json"
+    },
+    {
+      "id": "m3-compatibility-renderer-document",
+      "input": "m3/compatibility/renderer-document.md",
+      "mode": "compatibility",
+      "expected_exit_code": 0,
+      "expected_result": "expected/m3/compatibility-renderer-document.json"
+    },
+    {
+      "id": "m3-negative-symbols",
+      "input": "m3/negative/symbols.md",
+      "mode": "canonical",
+      "expected_exit_code": 1,
+      "expected_result": "expected/m3/symbol-diagnostics.json"
+    },
+    {
+      "id": "m4-open",
+      "input": "m4/canonical/open.md",
+      "mode": "canonical",
+      "tags": [
+        "assessment"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m4/open-conformance.json"
+    },
+    {
+      "id": "m4-single",
+      "input": "m4/canonical/single.md",
+      "mode": "canonical",
+      "tags": [
+        "assessment"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m4/single-conformance.json"
+    },
+    {
+      "id": "m4-multiple",
+      "input": "m4/canonical/multiple.md",
+      "mode": "canonical",
+      "tags": [
+        "assessment"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m4/multiple-conformance.json"
+    },
+    {
+      "id": "m4-dangling-answer-ref",
+      "input": "m4/negative/dangling-answer-ref.md",
+      "mode": "canonical",
+      "tags": [
+        "assessment"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m4/dangling-conformance.json"
+    },
+    {
+      "id": "m4-ambiguous-legacy",
+      "input": "m4/compatibility/ambiguous-open.md",
+      "mode": "compatibility",
+      "tags": [
+        "assessment"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m4/ambiguous-conformance.json"
+    },
+    {
+      "id": "m5-canonical-comparison",
+      "input": "m5/canonical/comparison.md",
+      "mode": "canonical",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m5/canonical-comparison.json"
+    },
+    {
+      "id": "m5-compatibility-legacy-comparison",
+      "input": "m5/compatibility/legacy-comparison.md",
+      "mode": "compatibility",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m5/legacy-comparison.json"
+    },
+    {
+      "id": "m5-negative-missing-table",
+      "input": "m5/negative/missing-table.md",
+      "mode": "canonical",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m5/diagnostics.json#conformance-missing-table"
+    },
+    {
+      "id": "m5-negative-strict-yaml-config",
+      "input": "m5/negative/strict-yaml-config.md",
+      "mode": "canonical",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m5/diagnostics.json#conformance-strict-yaml-config"
+    },
+    {
+      "id": "m5-negative-unknown-legacy-key",
+      "input": "m5/negative/unknown-legacy-key.md",
+      "mode": "compatibility",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m5/diagnostics.json#conformance-unknown-legacy-key"
+    },
+    {
+      "id": "m5-negative-malformed-legacy-config",
+      "input": "m5/negative/malformed-legacy-config.md",
+      "mode": "compatibility",
+      "tags": [
+        "tables"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m5/diagnostics.json#conformance-malformed-legacy-config"
+    },
+    {
+      "id": "m6-canonical-full-surface",
+      "input": "m6/canonical/full-surface.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m6/core-features.json"
+    },
+    {
+      "id": "m6-negative-checklist-unknown-attribute",
+      "input": "m6/negative/checklist-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-deliverable-unknown-attribute",
+      "input": "m6/negative/deliverable-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-figure-missing-src",
+      "input": "m6/negative/figure-missing-src.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#attribute_required"
+    },
+    {
+      "id": "m6-negative-figure-width-strict",
+      "input": "m6/negative/figure-width-unknown.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#figure_legacy_strict"
+    },
+    {
+      "id": "m6-negative-figure-width-unsupported",
+      "input": "m6/negative/figure-width-unknown.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#figure_legacy_unsupported"
+    },
+    {
+      "id": "m6-negative-hint-unknown-attribute",
+      "input": "m6/negative/hint-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-info-unknown-attribute",
+      "input": "m6/negative/info-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-metadata-profile-strict",
+      "input": "m6/negative/metadata-profile-alias-unknown.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#metadata_profile_strict"
+    },
+    {
+      "id": "m6-negative-metadata-profile-unsupported",
+      "input": "m6/negative/metadata-profile-alias-unknown.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#metadata_profile_unsupported"
+    },
+    {
+      "id": "m6-negative-metadata-theme-strict",
+      "input": "m6/negative/metadata-theme-unknown.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#metadata_renderer_strict"
+    },
+    {
+      "id": "m6-negative-metadata-theme-unsupported",
+      "input": "m6/negative/metadata-theme-unknown.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#metadata_renderer_unsupported"
+    },
+    {
+      "id": "m6-negative-note-unknown-attribute",
+      "input": "m6/negative/note-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-objective-unknown-attribute",
+      "input": "m6/negative/objective-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-question-style-strict",
+      "input": "m6/negative/question-style-unknown.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#question_legacy_strict"
+    },
+    {
+      "id": "m6-negative-question-style-unsupported",
+      "input": "m6/negative/question-style-unknown.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#question_legacy_unsupported"
+    },
+    {
+      "id": "m6-negative-requirement-unknown-attribute",
+      "input": "m6/negative/requirement-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-rubric-unknown-attribute",
+      "input": "m6/negative/rubric-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-solution-outside-qa",
+      "input": "m6/negative/solution-outside-qa.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#parent"
+    },
+    {
+      "id": "m6-negative-summary-unknown-attribute",
+      "input": "m6/negative/summary-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-task-unknown-attribute",
+      "input": "m6/negative/task-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-tip-unknown-attribute",
+      "input": "m6/negative/tip-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-negative-warning-unknown-attribute",
+      "input": "m6/negative/warning-unknown-attribute.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#unknown_attribute"
+    },
+    {
+      "id": "m6-rule-attribute-value",
+      "input": "m4/negative/invalid-kind.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#attribute_value"
+    },
+    {
+      "id": "m6-rule-identifier-required",
+      "input": "m4/negative/missing-qa-id.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#identifier_required"
+    },
+    {
+      "id": "m6-rule-source-alignment",
+      "input": "m2/negative/ambiguous-alignment.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 2,
+      "expected_result": "expected/m6/diagnostics.json#source_alignment"
+    },
+    {
+      "id": "m6-rule-source-container",
+      "input": "m2/negative/list-directive.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 2,
+      "expected_result": "expected/m6/diagnostics.json#source_container"
+    },
+    {
+      "id": "m6-rule-source-fence",
+      "input": "m2/negative/unclosed-fence.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 2,
+      "expected_result": "expected/m6/diagnostics.json#source_fence"
+    },
+    {
+      "id": "m6-rule-source-metadata",
+      "input": "m2/negative/duplicate-metadata.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 2,
+      "expected_result": "expected/m6/diagnostics.json#source_metadata"
+    },
+    {
+      "id": "m6-rule-source-frontmatter",
+      "input": "m2/negative/later-metadata.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 2,
+      "expected_result": "expected/m6/diagnostics.json#source_frontmatter"
+    },
+    {
+      "id": "m6-feature-choices-empty",
+      "input": "m4/negative/empty-choices.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#cardinality"
+    },
+    {
+      "id": "m6-feature-choice-missing-id",
+      "input": "m4/negative/missing-choice-id.md",
+      "mode": "canonical",
+      "tags": [
+        "candidate",
+        "m6",
+        "negative",
+        "coverage"
+      ],
+      "expected_exit_code": 1,
+      "expected_result": "expected/m6/diagnostics.json#identifier_required"
+    },
+    {
+      "id": "m6-compatibility-figure-width",
+      "input": "m6/compatibility/figure-width.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "compatibility",
+        "coverage"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m6/compatibility.json#figure_renderer"
+    },
+    {
+      "id": "m6-compatibility-legacy-open",
+      "input": "m4/compatibility/legacy-open.md",
+      "mode": "compatibility",
+      "tags": [
+        "candidate",
+        "m6",
+        "compatibility",
+        "coverage"
+      ],
+      "expected_exit_code": 0,
+      "expected_result": "expected/m6/compatibility.json#assessment_association"
+    }
+  ],
+  "coverage": {
+    "protocol": "hypodoc.coverage/v1",
+    "resources": {
+      "fixtures": [
+        "m1/canonical/question.md",
+        "m1/compatibility/question-style-text.md",
+        "m1/negative/unknown-attribute.md",
+        "m1/negative/unknown-directive.md",
+        "m1/protocol/codeblock.md",
+        "m1/protocol/malformed-manifest.json",
+        "m2/negative/ambiguous-alignment.md",
+        "m2/negative/duplicate-metadata.md",
+        "m2/negative/later-metadata.md",
+        "m2/negative/list-directive.md",
+        "m2/negative/malformed-yaml.md",
+        "m2/negative/multi-error.md",
+        "m2/negative/nested-unknown-attributes.md",
+        "m2/negative/quote-directive.md",
+        "m2/negative/unclosed-fence.md",
+        "m2/positive/code-pseudo-backtick.md",
+        "m2/positive/code-pseudo-tilde.md",
+        "m2/positive/indented-code-pseudo.md",
+        "m2/positive/nested-variable-fences.md",
+        "m2/positive/repeated-nodes.md",
+        "m3/canonical/figure.md",
+        "m3/canonical/metadata-profile.md",
+        "m3/canonical/question.md",
+        "m3/capability/compatible.json",
+        "m3/compatibility/renderer-document.md",
+        "m3/core-feature-cases.json",
+        "m3/negative/symbols.md",
+        "m4/canonical/legacy-open-replacement.md",
+        "m4/canonical/multiple-reordered.md",
+        "m4/canonical/multiple.md",
+        "m4/canonical/open.md",
+        "m4/canonical/single.md",
+        "m4/canonical/standalone-question.md",
+        "m4/compatibility/ambiguous-open.md",
+        "m4/compatibility/legacy-open.md",
+        "m4/negative/associated-answer-outside-qa.md",
+        "m4/negative/choices-ordinary-content.md",
+        "m4/negative/dangling-answer-ref.md",
+        "m4/negative/duplicate-choice-id.md",
+        "m4/negative/duplicate-choices.md",
+        "m4/negative/duplicate-question.md",
+        "m4/negative/empty-choices.md",
+        "m4/negative/forbidden-correct.md",
+        "m4/negative/invalid-kind.md",
+        "m4/negative/missing-choice-id.md",
+        "m4/negative/missing-choices.md",
+        "m4/negative/missing-kind.md",
+        "m4/negative/missing-qa-id.md",
+        "m4/negative/missing-question.md",
+        "m4/negative/multiple-missing-selection.md",
+        "m4/negative/open-with-choices.md",
+        "m4/negative/qa-ordinary-content.md",
+        "m4/negative/single-missing-selection.md",
+        "m4/negative/single-multiple-selected.md",
+        "m4/negative/wrong-parent.md",
+        "m5/canonical/comparison.md",
+        "m5/canonical/default.md",
+        "m5/compatibility/legacy-comparison.md",
+        "m5/negative/extra-block.md",
+        "m5/negative/extra-legacy-config.md",
+        "m5/negative/invalid-kind.md",
+        "m5/negative/malformed-legacy-config.md",
+        "m5/negative/missing-id.md",
+        "m5/negative/missing-table.md",
+        "m5/negative/multiple-tables.md",
+        "m5/negative/non-leading-legacy-config.md",
+        "m5/negative/non-yaml-leading-config.md",
+        "m5/negative/strict-yaml-config.md",
+        "m5/negative/unknown-legacy-key.md",
+        "m5/negative/unknown-legacy-value.md",
+        "m5/opaque/codeblocks.md",
+        "m5/ordinary/table.md",
+        "m6/canonical/full-surface.md",
+        "m6/capability/compatible.json",
+        "m6/capability/m3-compatible.json",
+        "m6/capability/schema-invalid.json",
+        "m6/compatibility/figure-width.md",
+        "m6/conformance/malformed-manifest.json",
+        "m6/conformance/mismatch-expected.json",
+        "m6/negative/checklist-unknown-attribute.md",
+        "m6/negative/deliverable-unknown-attribute.md",
+        "m6/negative/figure-missing-src.md",
+        "m6/negative/figure-width-unknown.md",
+        "m6/negative/hint-unknown-attribute.md",
+        "m6/negative/info-unknown-attribute.md",
+        "m6/negative/metadata-profile-alias-unknown.md",
+        "m6/negative/metadata-theme-unknown.md",
+        "m6/negative/note-unknown-attribute.md",
+        "m6/negative/objective-unknown-attribute.md",
+        "m6/negative/question-style-unknown.md",
+        "m6/negative/requirement-unknown-attribute.md",
+        "m6/negative/rubric-unknown-attribute.md",
+        "m6/negative/solution-outside-qa.md",
+        "m6/negative/summary-unknown-attribute.md",
+        "m6/negative/task-unknown-attribute.md",
+        "m6/negative/tip-unknown-attribute.md",
+        "m6/negative/warning-unknown-attribute.md",
+        "minimal.md",
+        "negative/core/unknown-attribute.md"
+      ],
+      "goldens": [
+        "expected/m2/unicode-range.json",
+        "expected/m2/unknown-attribute.json",
+        "expected/m3/canonical-figure.json",
+        "expected/m3/canonical-metadata-note.json",
+        "expected/m3/canonical-question.json",
+        "expected/m3/compatibility-renderer-document.json",
+        "expected/m3/core-surface.json",
+        "expected/m3/negotiation-stages.json",
+        "expected/m3/negotiation-success.json",
+        "expected/m3/symbol-diagnostics.json",
+        "expected/m4/ambiguous-conformance.json",
+        "expected/m4/dangling-conformance.json",
+        "expected/m4/diagnostics.json",
+        "expected/m4/multiple-conformance.json",
+        "expected/m4/open-conformance.json",
+        "expected/m4/positive.json",
+        "expected/m4/single-conformance.json",
+        "expected/m5/canonical-comparison.json",
+        "expected/m5/codeblock-fidelity.json",
+        "expected/m5/diagnostics.json",
+        "expected/m5/legacy-comparison.json",
+        "expected/m5/ordinary-table.json",
+        "expected/m6/compatibility.json",
+        "expected/m6/core-features.json",
+        "expected/m6/diagnostics.json",
+        "expected/m6/negotiation.json",
+        "m1/expected/canonical-question.json",
+        "m1/expected/codeblock.json",
+        "m1/expected/compatibility-question.json",
+        "m1/expected/diagnostics.json",
+        "m1/expected/surface-inventory.json"
+      ],
+      "schemas": [
+        "../schemas/capability-manifest.schema.json",
+        "../schemas/diagnostics.schema.json",
+        "../schemas/feature-registry.schema.json",
+        "../schemas/fixture-manifest.schema.json",
+        "../schemas/ir.schema.json"
+      ]
+    },
+    "artifact_roots": {
+      "fixtures": [
+        "."
+      ],
+      "goldens": [
+        "."
+      ],
+      "schemas": [
+        "../schemas"
+      ]
+    },
+    "features": {
+      "note": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m3-canonical-metadata-profile"
+        ],
+        "negative_cases": [
+          "m6-negative-note-unknown-attribute"
+        ]
+      },
+      "tip": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-tip-unknown-attribute"
+        ]
+      },
+      "warning": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-warning-unknown-attribute"
+        ]
+      },
+      "summary": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-summary-unknown-attribute"
+        ]
+      },
+      "objective": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-objective-unknown-attribute"
+        ]
+      },
+      "info": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-info-unknown-attribute"
+        ]
+      },
+      "task": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-task-unknown-attribute"
+        ]
+      },
+      "requirement": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-requirement-unknown-attribute"
+        ]
+      },
+      "deliverable": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-deliverable-unknown-attribute"
+        ]
+      },
+      "checklist": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-checklist-unknown-attribute"
+        ]
+      },
+      "rubric": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-rubric-unknown-attribute"
+        ]
+      },
+      "question": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.parent.valid",
+          "structure.content.valid",
+          "symbol.definition.unique",
+          "compatibility.question.style"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "node_compatibility",
+          "parent",
+          "symbol_definition"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m1-compatibility-question-style-text",
+          "m1-canonical-question",
+          "m3-canonical-question",
+          "m4-open",
+          "m4-single",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m6-negative-question-style-strict",
+          "m6-negative-question-style-unsupported"
+        ]
+      },
+      "hint": {
+        "rules": [
+          "compatibility.question.style",
+          "surface.attribute.known",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "node_compatibility"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-open"
+        ],
+        "negative_cases": [
+          "m6-negative-hint-unknown-attribute"
+        ]
+      },
+      "answer": {
+        "rules": [
+          "compatibility.question.style",
+          "surface.attribute.known",
+          "structure.parent.valid",
+          "structure.content.valid",
+          "structure.cardinality.valid",
+          "symbol.reference.resolved"
+        ],
+        "handlers": [
+          "ancestor_attribute_cardinality",
+          "block_cardinality",
+          "child_cardinality",
+          "conditional_child_cardinality",
+          "content_model",
+          "known_attributes",
+          "node_compatibility",
+          "parent",
+          "symbol_reference"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-open",
+          "m4-single",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m4-dangling-answer-ref"
+        ]
+      },
+      "solution": {
+        "rules": [
+          "compatibility.question.style",
+          "surface.attribute.known",
+          "structure.parent.valid",
+          "structure.content.valid"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "node_compatibility",
+          "parent"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-open",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m6-negative-solution-outside-qa"
+        ]
+      },
+      "qa": {
+        "rules": [
+          "compatibility.question.style",
+          "surface.attribute.known",
+          "surface.identifier.required",
+          "surface.attribute.required",
+          "structure.parent.valid",
+          "structure.content.valid",
+          "structure.cardinality.valid",
+          "symbol.definition.unique"
+        ],
+        "handlers": [
+          "ancestor_attribute_cardinality",
+          "block_cardinality",
+          "child_cardinality",
+          "conditional_child_cardinality",
+          "content_model",
+          "known_attributes",
+          "node_compatibility",
+          "parent",
+          "required_attributes",
+          "required_identifier",
+          "symbol_definition"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-open",
+          "m4-single",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m6-rule-identifier-required"
+        ]
+      },
+      "figure": {
+        "rules": [
+          "surface.attribute.known",
+          "surface.attribute.required",
+          "structure.content.valid",
+          "symbol.definition.unique",
+          "compatibility.figure.renderer"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "node_compatibility",
+          "required_attributes",
+          "symbol_definition"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m6-compatibility-figure-width",
+          "m3-canonical-figure"
+        ],
+        "negative_cases": [
+          "m6-negative-figure-missing-src",
+          "m6-negative-figure-width-strict",
+          "m6-negative-figure-width-unsupported"
+        ]
+      },
+      "ref": {
+        "rules": [
+          "surface.attribute.known",
+          "surface.attribute.required",
+          "structure.content.valid",
+          "symbol.reference.resolved"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "required_attributes",
+          "symbol_reference"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m3-negative-symbols"
+        ]
+      },
+      "choices": {
+        "rules": [
+          "surface.attribute.known",
+          "structure.parent.valid",
+          "structure.content.valid",
+          "structure.cardinality.valid"
+        ],
+        "handlers": [
+          "ancestor_attribute_cardinality",
+          "block_cardinality",
+          "child_cardinality",
+          "conditional_child_cardinality",
+          "content_model",
+          "known_attributes",
+          "parent"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-single",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m6-feature-choices-empty"
+        ]
+      },
+      "choice": {
+        "rules": [
+          "surface.attribute.known",
+          "surface.identifier.required",
+          "structure.parent.valid",
+          "structure.content.valid",
+          "symbol.definition.unique"
+        ],
+        "handlers": [
+          "content_model",
+          "known_attributes",
+          "parent",
+          "required_identifier",
+          "symbol_definition"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m4-single",
+          "m4-multiple"
+        ],
+        "negative_cases": [
+          "m6-feature-choice-missing-id"
+        ]
+      },
+      "table": {
+        "rules": [
+          "surface.attribute.known",
+          "surface.identifier.required",
+          "structure.content.valid",
+          "structure.cardinality.valid",
+          "symbol.definition.unique",
+          "compatibility.table.yaml"
+        ],
+        "handlers": [
+          "ancestor_attribute_cardinality",
+          "block_cardinality",
+          "child_cardinality",
+          "conditional_child_cardinality",
+          "content_model",
+          "known_attributes",
+          "required_identifier",
+          "symbol_definition",
+          "table_compatibility_decoder"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m5-compatibility-legacy-comparison",
+          "m5-canonical-comparison"
+        ],
+        "negative_cases": [
+          "m5-negative-missing-table",
+          "m5-negative-strict-yaml-config",
+          "m5-negative-unknown-legacy-key"
+        ]
+      }
+    },
+    "rules": {
+      "surface.directive.known": {
+        "handlers": [
+          "known_directive"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m1-unknown-directive"
+        ],
+        "diagnostics": [
+          "UNKNOWN_DIRECTIVE"
+        ]
+      },
+      "surface.attribute.known": {
+        "handlers": [
+          "known_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-note-unknown-attribute",
+          "m6-negative-tip-unknown-attribute",
+          "m6-negative-warning-unknown-attribute",
+          "m6-negative-summary-unknown-attribute",
+          "m6-negative-objective-unknown-attribute",
+          "m6-negative-info-unknown-attribute",
+          "m6-negative-task-unknown-attribute",
+          "m6-negative-requirement-unknown-attribute",
+          "m6-negative-deliverable-unknown-attribute",
+          "m6-negative-checklist-unknown-attribute",
+          "m6-negative-rubric-unknown-attribute",
+          "m6-negative-hint-unknown-attribute"
+        ],
+        "diagnostics": [
+          "UNKNOWN_ATTRIBUTE"
+        ]
+      },
+      "surface.attribute.required": {
+        "handlers": [
+          "required_attributes"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-figure-missing-src"
+        ],
+        "diagnostics": [
+          "ATTRIBUTE_REQUIRED"
+        ]
+      },
+      "surface.attribute.value": {
+        "handlers": [
+          "attribute_value"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-attribute-value"
+        ],
+        "diagnostics": [
+          "ATTRIBUTE_VALUE_INVALID"
+        ]
+      },
+      "surface.identifier.required": {
+        "handlers": [
+          "required_identifier"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-identifier-required",
+          "m6-feature-choice-missing-id"
+        ],
+        "diagnostics": [
+          "IDENTIFIER_REQUIRED"
+        ]
+      },
+      "compatibility.question.style": {
+        "handlers": [
+          "node_compatibility"
+        ],
+        "positive_cases": [
+          "m1-compatibility-question-style-text"
+        ],
+        "negative_cases": [
+          "m6-negative-question-style-strict",
+          "m6-negative-question-style-unsupported"
+        ],
+        "diagnostics": [
+          "LEGACY_RENDERER_ATTRIBUTE",
+          "COMPATIBILITY_VALUE_UNSUPPORTED"
+        ]
+      },
+      "compatibility.figure.renderer": {
+        "handlers": [
+          "node_compatibility"
+        ],
+        "positive_cases": [
+          "m6-compatibility-figure-width"
+        ],
+        "negative_cases": [
+          "m6-negative-figure-width-strict",
+          "m6-negative-figure-width-unsupported"
+        ],
+        "diagnostics": [
+          "LEGACY_RENDERER_ATTRIBUTE",
+          "COMPATIBILITY_VALUE_UNSUPPORTED"
+        ]
+      },
+      "compatibility.metadata.renderer": {
+        "handlers": [
+          "document_compatibility"
+        ],
+        "positive_cases": [
+          "m3-compatibility-renderer-document"
+        ],
+        "negative_cases": [
+          "m6-negative-metadata-theme-strict",
+          "m6-negative-metadata-theme-unsupported"
+        ],
+        "diagnostics": [
+          "LEGACY_RENDERER_ATTRIBUTE",
+          "COMPATIBILITY_VALUE_UNSUPPORTED"
+        ]
+      },
+      "compatibility.metadata.profile": {
+        "handlers": [
+          "document_compatibility"
+        ],
+        "positive_cases": [
+          "m3-compatibility-renderer-document"
+        ],
+        "negative_cases": [
+          "m6-negative-metadata-profile-strict",
+          "m6-negative-metadata-profile-unsupported"
+        ],
+        "diagnostics": [
+          "LEGACY_RENDERER_ATTRIBUTE",
+          "COMPATIBILITY_VALUE_UNSUPPORTED"
+        ]
+      },
+      "compatibility.table.yaml": {
+        "handlers": [
+          "table_compatibility_decoder"
+        ],
+        "positive_cases": [
+          "m5-compatibility-legacy-comparison"
+        ],
+        "negative_cases": [
+          "m5-negative-unknown-legacy-key",
+          "m5-negative-malformed-legacy-config"
+        ],
+        "diagnostics": [
+          "COMPATIBILITY_VALUE_UNSUPPORTED"
+        ]
+      },
+      "structure.content.valid": {
+        "handlers": [
+          "content_model"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface",
+          "m1-canonical-question",
+          "m3-canonical-metadata-profile",
+          "m3-canonical-question",
+          "m3-canonical-figure",
+          "m4-open",
+          "m4-single",
+          "m4-multiple",
+          "m5-canonical-comparison"
+        ],
+        "negative_cases": [
+          "m5-negative-strict-yaml-config"
+        ],
+        "diagnostics": [
+          "CONTENT_MODEL_INVALID"
+        ]
+      },
+      "structure.cardinality.valid": {
+        "handlers": [
+          "ancestor_attribute_cardinality",
+          "block_cardinality",
+          "child_cardinality",
+          "conditional_child_cardinality"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m5-negative-missing-table",
+          "m6-feature-choices-empty"
+        ],
+        "diagnostics": [
+          "CARDINALITY_INVALID"
+        ]
+      },
+      "structure.parent.valid": {
+        "handlers": [
+          "parent"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-negative-solution-outside-qa"
+        ],
+        "diagnostics": [
+          "PARENT_INVALID"
+        ]
+      },
+      "symbol.definition.unique": {
+        "handlers": [
+          "symbol_definition"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m3-negative-symbols"
+        ],
+        "diagnostics": [
+          "DUPLICATE_SYMBOL"
+        ]
+      },
+      "symbol.reference.resolved": {
+        "handlers": [
+          "symbol_reference"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m3-negative-symbols",
+          "m4-dangling-answer-ref"
+        ],
+        "diagnostics": [
+          "DANGLING_REFERENCE"
+        ]
+      },
+      "compatibility.assessment.association": {
+        "handlers": [
+          "assessment_compatibility"
+        ],
+        "positive_cases": [
+          "m6-compatibility-legacy-open"
+        ],
+        "negative_cases": [
+          "m4-ambiguous-legacy"
+        ],
+        "diagnostics": [
+          "AMBIGUOUS_LEGACY_ASSOCIATION"
+        ]
+      },
+      "source.alignment.unique": {
+        "handlers": [
+          "source_alignment"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-source-alignment"
+        ],
+        "diagnostics": [
+          "SOURCE_INDEX_ALIGNMENT_FAILED"
+        ]
+      },
+      "source.container.supported": {
+        "handlers": [
+          "source_index"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-source-container"
+        ],
+        "diagnostics": [
+          "SOURCE_INDEX_UNSUPPORTED_CONTAINER"
+        ]
+      },
+      "source.fence.closed": {
+        "handlers": [
+          "source_index"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-source-fence"
+        ],
+        "diagnostics": [
+          "SOURCE_INDEX_UNCLOSED_FENCE"
+        ]
+      },
+      "source.metadata.unique": {
+        "handlers": [
+          "source_index"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-source-metadata"
+        ],
+        "diagnostics": [
+          "DUPLICATE_METADATA_KEY"
+        ]
+      },
+      "source.frontmatter.initial": {
+        "handlers": [
+          "source_index"
+        ],
+        "positive_cases": [
+          "m6-canonical-full-surface"
+        ],
+        "negative_cases": [
+          "m6-rule-source-frontmatter"
+        ],
+        "diagnostics": [
+          "SOURCE_INDEX_UNSUPPORTED_CONTAINER"
+        ]
+      }
+    },
+    "handlers": {
+      "ancestor_attribute_cardinality": {
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      "assessment_compatibility": {
+        "rules": [
+          "compatibility.assessment.association"
+        ]
+      },
+      "attribute_value": {
+        "rules": [
+          "surface.attribute.value"
+        ]
+      },
+      "block_cardinality": {
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      "capability_negotiation": {
+        "rules": []
+      },
+      "child_cardinality": {
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      "conditional_child_cardinality": {
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      "conformance_manifest": {
+        "rules": []
+      },
+      "content_model": {
+        "rules": [
+          "structure.content.valid"
+        ]
+      },
+      "document_compatibility": {
+        "rules": [
+          "compatibility.metadata.profile",
+          "compatibility.metadata.renderer"
+        ]
+      },
+      "known_attributes": {
+        "rules": [
+          "surface.attribute.known"
+        ]
+      },
+      "known_directive": {
+        "rules": [
+          "surface.directive.known"
+        ]
+      },
+      "node_compatibility": {
+        "rules": [
+          "compatibility.figure.renderer",
+          "compatibility.question.style"
+        ]
+      },
+      "parent": {
+        "rules": [
+          "structure.parent.valid"
+        ]
+      },
+      "required_attributes": {
+        "rules": [
+          "surface.attribute.required"
+        ]
+      },
+      "required_identifier": {
+        "rules": [
+          "surface.identifier.required"
+        ]
+      },
+      "source_alignment": {
+        "rules": [
+          "source.alignment.unique"
+        ]
+      },
+      "source_index": {
+        "rules": [
+          "source.container.supported",
+          "source.fence.closed",
+          "source.frontmatter.initial",
+          "source.metadata.unique"
+        ]
+      },
+      "symbol_definition": {
+        "rules": [
+          "symbol.definition.unique"
+        ]
+      },
+      "symbol_reference": {
+        "rules": [
+          "symbol.reference.resolved"
+        ]
+      },
+      "table_compatibility_decoder": {
+        "rules": [
+          "compatibility.table.yaml"
+        ]
+      }
+    },
+    "diagnostics": {
+      "UNKNOWN_DIRECTIVE": {
+        "rules": [
+          "surface.directive.known"
+        ],
+        "negative_cases": [
+          "m1-unknown-directive"
+        ]
+      },
+      "UNKNOWN_ATTRIBUTE": {
+        "rules": [
+          "surface.attribute.known"
+        ],
+        "negative_cases": [
+          "m6-negative-note-unknown-attribute",
+          "m6-negative-tip-unknown-attribute",
+          "m6-negative-warning-unknown-attribute",
+          "m6-negative-summary-unknown-attribute",
+          "m6-negative-objective-unknown-attribute",
+          "m6-negative-info-unknown-attribute",
+          "m6-negative-task-unknown-attribute",
+          "m6-negative-requirement-unknown-attribute",
+          "m6-negative-deliverable-unknown-attribute",
+          "m6-negative-checklist-unknown-attribute",
+          "m6-negative-rubric-unknown-attribute",
+          "m6-negative-hint-unknown-attribute"
+        ]
+      },
+      "ATTRIBUTE_REQUIRED": {
+        "rules": [
+          "surface.attribute.required"
+        ],
+        "negative_cases": [
+          "m6-negative-figure-missing-src"
+        ]
+      },
+      "ATTRIBUTE_VALUE_INVALID": {
+        "rules": [
+          "surface.attribute.value"
+        ],
+        "negative_cases": [
+          "m6-rule-attribute-value"
+        ]
+      },
+      "IDENTIFIER_REQUIRED": {
+        "rules": [
+          "surface.identifier.required"
+        ],
+        "negative_cases": [
+          "m6-rule-identifier-required",
+          "m6-feature-choice-missing-id"
+        ]
+      },
+      "LEGACY_RENDERER_ATTRIBUTE": {
+        "rules": [
+          "compatibility.question.style",
+          "compatibility.figure.renderer",
+          "compatibility.metadata.renderer",
+          "compatibility.metadata.profile"
+        ],
+        "negative_cases": [
+          "m6-negative-question-style-strict",
+          "m6-negative-figure-width-strict",
+          "m6-negative-metadata-theme-strict",
+          "m6-negative-metadata-profile-strict"
+        ]
+      },
+      "COMPATIBILITY_VALUE_UNSUPPORTED": {
+        "rules": [
+          "compatibility.question.style",
+          "compatibility.figure.renderer",
+          "compatibility.metadata.renderer",
+          "compatibility.metadata.profile",
+          "compatibility.table.yaml"
+        ],
+        "negative_cases": [
+          "m6-negative-question-style-unsupported",
+          "m6-negative-figure-width-unsupported",
+          "m6-negative-metadata-theme-unsupported",
+          "m6-negative-metadata-profile-unsupported",
+          "m5-negative-unknown-legacy-key",
+          "m5-negative-malformed-legacy-config"
+        ]
+      },
+      "CONTENT_MODEL_INVALID": {
+        "rules": [
+          "structure.content.valid"
+        ],
+        "negative_cases": [
+          "m5-negative-strict-yaml-config"
+        ]
+      },
+      "CARDINALITY_INVALID": {
+        "rules": [
+          "structure.cardinality.valid"
+        ],
+        "negative_cases": [
+          "m5-negative-missing-table",
+          "m6-feature-choices-empty"
+        ]
+      },
+      "PARENT_INVALID": {
+        "rules": [
+          "structure.parent.valid"
+        ],
+        "negative_cases": [
+          "m6-negative-solution-outside-qa"
+        ]
+      },
+      "DUPLICATE_SYMBOL": {
+        "rules": [
+          "symbol.definition.unique"
+        ],
+        "negative_cases": [
+          "m3-negative-symbols"
+        ]
+      },
+      "DANGLING_REFERENCE": {
+        "rules": [
+          "symbol.reference.resolved"
+        ],
+        "negative_cases": [
+          "m3-negative-symbols",
+          "m4-dangling-answer-ref"
+        ]
+      },
+      "AMBIGUOUS_LEGACY_ASSOCIATION": {
+        "rules": [
+          "compatibility.assessment.association"
+        ],
+        "negative_cases": [
+          "m4-ambiguous-legacy"
+        ]
+      },
+      "SOURCE_INDEX_ALIGNMENT_FAILED": {
+        "rules": [
+          "source.alignment.unique"
+        ],
+        "negative_cases": [
+          "m6-rule-source-alignment"
+        ]
+      },
+      "SOURCE_INDEX_UNSUPPORTED_CONTAINER": {
+        "rules": [
+          "source.container.supported",
+          "source.frontmatter.initial"
+        ],
+        "negative_cases": [
+          "m6-rule-source-container",
+          "m6-rule-source-frontmatter"
+        ]
+      },
+      "SOURCE_INDEX_UNCLOSED_FENCE": {
+        "rules": [
+          "source.fence.closed"
+        ],
+        "negative_cases": [
+          "m6-rule-source-fence"
+        ]
+      },
+      "DUPLICATE_METADATA_KEY": {
+        "rules": [
+          "source.metadata.unique"
+        ],
+        "negative_cases": [
+          "m6-rule-source-metadata"
+        ]
+      }
+    },
+    "artifacts": {
+      "fixtures": {
+        "m1/canonical/question.md": [
+          "handler:conformance_manifest"
+        ],
+        "m1/compatibility/question-style-text.md": [
+          "handler:conformance_manifest"
+        ],
+        "m1/negative/unknown-attribute.md": [
+          "handler:conformance_manifest"
+        ],
+        "m1/negative/unknown-directive.md": [
+          "handler:conformance_manifest"
+        ],
+        "m1/protocol/codeblock.md": [
+          "handler:conformance_manifest"
+        ],
+        "m1/protocol/malformed-manifest.json": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/ambiguous-alignment.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/duplicate-metadata.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/later-metadata.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/list-directive.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/malformed-yaml.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/multi-error.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/nested-unknown-attributes.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/quote-directive.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/negative/unclosed-fence.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/positive/code-pseudo-backtick.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/positive/code-pseudo-tilde.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/positive/indented-code-pseudo.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/positive/nested-variable-fences.md": [
+          "handler:conformance_manifest"
+        ],
+        "m2/positive/repeated-nodes.md": [
+          "handler:conformance_manifest"
+        ],
+        "m3/canonical/figure.md": [
+          "handler:conformance_manifest"
+        ],
+        "m3/canonical/metadata-profile.md": [
+          "handler:conformance_manifest"
+        ],
+        "m3/canonical/question.md": [
+          "handler:conformance_manifest"
+        ],
+        "m3/capability/compatible.json": [
+          "handler:conformance_manifest"
+        ],
+        "m3/compatibility/renderer-document.md": [
+          "handler:conformance_manifest"
+        ],
+        "m3/core-feature-cases.json": [
+          "handler:conformance_manifest"
+        ],
+        "m3/negative/symbols.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/legacy-open-replacement.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/multiple-reordered.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/multiple.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/open.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/single.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/canonical/standalone-question.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/compatibility/ambiguous-open.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/compatibility/legacy-open.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/associated-answer-outside-qa.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/choices-ordinary-content.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/dangling-answer-ref.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/duplicate-choice-id.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/duplicate-choices.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/duplicate-question.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/empty-choices.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/forbidden-correct.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/invalid-kind.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/missing-choice-id.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/missing-choices.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/missing-kind.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/missing-qa-id.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/missing-question.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/multiple-missing-selection.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/open-with-choices.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/qa-ordinary-content.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/single-missing-selection.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/single-multiple-selected.md": [
+          "handler:conformance_manifest"
+        ],
+        "m4/negative/wrong-parent.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/canonical/comparison.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/canonical/default.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/compatibility/legacy-comparison.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/extra-block.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/extra-legacy-config.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/invalid-kind.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/malformed-legacy-config.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/missing-id.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/missing-table.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/multiple-tables.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/non-leading-legacy-config.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/non-yaml-leading-config.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/strict-yaml-config.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/unknown-legacy-key.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/negative/unknown-legacy-value.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/opaque/codeblocks.md": [
+          "handler:conformance_manifest"
+        ],
+        "m5/ordinary/table.md": [
+          "handler:conformance_manifest"
+        ],
+        "m6/canonical/full-surface.md": [
+          "handler:conformance_manifest"
+        ],
+        "m6/capability/compatible.json": [
+          "handler:capability_negotiation"
+        ],
+        "m6/capability/m3-compatible.json": [
+          "handler:capability_negotiation"
+        ],
+        "m6/capability/schema-invalid.json": [
+          "handler:capability_negotiation"
+        ],
+        "m6/compatibility/figure-width.md": [
+          "feature:figure",
+          "rule:compatibility.figure.renderer",
+          "handler:conformance_manifest"
+        ],
+        "m6/conformance/malformed-manifest.json": [
+          "handler:conformance_manifest"
+        ],
+        "m6/conformance/mismatch-expected.json": [
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/checklist-unknown-attribute.md": [
+          "feature:checklist",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/deliverable-unknown-attribute.md": [
+          "feature:deliverable",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/figure-missing-src.md": [
+          "feature:figure",
+          "rule:surface.attribute.required",
+          "diagnostic:ATTRIBUTE_REQUIRED",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/figure-width-unknown.md": [
+          "feature:figure",
+          "rule:compatibility.figure.renderer",
+          "diagnostic:COMPATIBILITY_VALUE_UNSUPPORTED",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/hint-unknown-attribute.md": [
+          "feature:hint",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/info-unknown-attribute.md": [
+          "feature:info",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/metadata-profile-alias-unknown.md": [
+          "rule:compatibility.metadata.profile",
+          "diagnostic:COMPATIBILITY_VALUE_UNSUPPORTED",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/metadata-theme-unknown.md": [
+          "rule:compatibility.metadata.renderer",
+          "diagnostic:COMPATIBILITY_VALUE_UNSUPPORTED",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/note-unknown-attribute.md": [
+          "feature:note",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/objective-unknown-attribute.md": [
+          "feature:objective",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/question-style-unknown.md": [
+          "feature:question",
+          "rule:compatibility.question.style",
+          "diagnostic:COMPATIBILITY_VALUE_UNSUPPORTED",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/requirement-unknown-attribute.md": [
+          "feature:requirement",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/rubric-unknown-attribute.md": [
+          "feature:rubric",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/solution-outside-qa.md": [
+          "feature:solution",
+          "rule:structure.parent.valid",
+          "diagnostic:PARENT_INVALID",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/summary-unknown-attribute.md": [
+          "feature:summary",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/task-unknown-attribute.md": [
+          "feature:task",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/tip-unknown-attribute.md": [
+          "feature:tip",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "m6/negative/warning-unknown-attribute.md": [
+          "feature:warning",
+          "rule:surface.attribute.known",
+          "diagnostic:UNKNOWN_ATTRIBUTE",
+          "handler:conformance_manifest"
+        ],
+        "minimal.md": [
+          "handler:conformance_manifest"
+        ],
+        "negative/core/unknown-attribute.md": [
+          "handler:conformance_manifest"
+        ]
+      },
+      "goldens": {
+        "expected/m2/unicode-range.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m2/unknown-attribute.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/canonical-figure.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/canonical-metadata-note.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/canonical-question.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/compatibility-renderer-document.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/core-surface.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/negotiation-stages.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/negotiation-success.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m3/symbol-diagnostics.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/ambiguous-conformance.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/dangling-conformance.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/diagnostics.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/multiple-conformance.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/open-conformance.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/positive.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m4/single-conformance.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m5/canonical-comparison.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m5/codeblock-fidelity.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m5/diagnostics.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m5/legacy-comparison.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m5/ordinary-table.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m6/compatibility.json": [
+          "handler:conformance_manifest"
+        ],
+        "expected/m6/core-features.json": [
+          "handler:conformance_manifest",
+          "feature:answer",
+          "feature:choice",
+          "feature:choices",
+          "feature:qa",
+          "feature:ref",
+          "feature:table"
+        ],
+        "expected/m6/diagnostics.json": [
+          "handler:conformance_manifest",
+          "rule:compatibility.assessment.association",
+          "rule:compatibility.table.yaml",
+          "rule:source.alignment.unique",
+          "rule:source.container.supported",
+          "rule:source.fence.closed",
+          "rule:source.frontmatter.initial",
+          "rule:source.metadata.unique",
+          "rule:structure.cardinality.valid",
+          "rule:structure.content.valid",
+          "rule:surface.attribute.value",
+          "rule:surface.directive.known",
+          "rule:surface.identifier.required",
+          "rule:symbol.definition.unique",
+          "rule:symbol.reference.resolved",
+          "diagnostic:AMBIGUOUS_LEGACY_ASSOCIATION",
+          "diagnostic:ATTRIBUTE_VALUE_INVALID",
+          "diagnostic:CARDINALITY_INVALID",
+          "diagnostic:CONTENT_MODEL_INVALID",
+          "diagnostic:DANGLING_REFERENCE",
+          "diagnostic:DUPLICATE_METADATA_KEY",
+          "diagnostic:DUPLICATE_SYMBOL",
+          "diagnostic:IDENTIFIER_REQUIRED",
+          "diagnostic:LEGACY_RENDERER_ATTRIBUTE",
+          "diagnostic:SOURCE_INDEX_ALIGNMENT_FAILED",
+          "diagnostic:SOURCE_INDEX_UNCLOSED_FENCE",
+          "diagnostic:SOURCE_INDEX_UNSUPPORTED_CONTAINER",
+          "diagnostic:UNKNOWN_DIRECTIVE"
+        ],
+        "expected/m6/negotiation.json": [
+          "handler:capability_negotiation"
+        ],
+        "m1/expected/canonical-question.json": [
+          "handler:conformance_manifest"
+        ],
+        "m1/expected/codeblock.json": [
+          "handler:conformance_manifest"
+        ],
+        "m1/expected/compatibility-question.json": [
+          "handler:conformance_manifest"
+        ],
+        "m1/expected/diagnostics.json": [
+          "handler:conformance_manifest"
+        ],
+        "m1/expected/surface-inventory.json": [
+          "handler:conformance_manifest"
+        ]
+      },
+      "schemas": {
+        "../schemas/capability-manifest.schema.json": [
+          "handler:capability_negotiation"
+        ],
+        "../schemas/diagnostics.schema.json": [
+          "handler:conformance_manifest"
+        ],
+        "../schemas/feature-registry.schema.json": [
+          "handler:conformance_manifest"
+        ],
+        "../schemas/fixture-manifest.schema.json": [
+          "handler:conformance_manifest"
+        ],
+        "../schemas/ir.schema.json": [
+          "handler:conformance_manifest"
+        ]
+      }
+    }
+  }
+}

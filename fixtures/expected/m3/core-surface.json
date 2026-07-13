@@ -1,0 +1,10 @@
+{
+  "metadata_keys": ["author", "date", "subtitle", "title"],
+  "profile": "book",
+  "implemented_directives": [
+    "answer", "checklist", "choice", "choices", "deliverable", "figure", "hint", "info", "note",
+    "objective", "qa", "question", "ref", "requirement", "rubric", "solution",
+    "summary", "table", "task", "tip", "warning"
+  ],
+  "pending_directives": []
+}

@@ -1,0 +1,9 @@
+{
+  "schema": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 2, "stage": "schema", "code": "CAPABILITY_SCHEMA_INVALID"},
+  "spec_version": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 1, "stage": "spec_version", "code": "CAPABILITY_SPEC_UNSUPPORTED"},
+  "ir_version": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 1, "stage": "ir_version", "code": "CAPABILITY_IR_UNSUPPORTED"},
+  "pandoc_api": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 1, "stage": "pandoc_api", "code": "CAPABILITY_PANDOC_API_UNSUPPORTED"},
+  "profile": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 1, "stage": "profile", "code": "CAPABILITY_PROFILE_UNSUPPORTED"},
+  "features": {"protocol": "hypodoc.negotiation/v1", "compatible": false, "exit_code": 1, "stage": "features", "code": "CAPABILITY_FEATURE_UNSUPPORTED"},
+  "complete": {"protocol": "hypodoc.negotiation/v1", "compatible": true, "exit_code": 0, "stage": "complete", "code": null}
+}

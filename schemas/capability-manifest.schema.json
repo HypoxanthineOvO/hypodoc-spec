@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hypodoc.dev/schemas/capability-manifest.schema.json",
+  "type": "object",
+  "required": ["protocol", "renderer", "renderer_version", "spec_version_range", "ir_versions", "pandoc_api_versions", "profiles", "features", "extensions"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "protocol": {"const": "hypodoc.capability/v1"},
+    "renderer": {"type": "string", "minLength": 1},
+    "renderer_version": {"type": "string", "minLength": 1},
+    "spec_version_range": {"type": "string", "minLength": 1},
+    "ir_versions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "pandoc_api_versions": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {"type": "integer", "minimum": 0},
+          {"type": "integer", "minimum": 0},
+          {"type": "integer", "minimum": 0},
+          {"type": "integer", "minimum": 0}
+        ],
+        "minItems": 4,
+        "maxItems": 4
+      }
+    },
+    "profiles": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "features": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "extensions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "codeblocks": [
+    {
+      "identifier": "ordinary-yaml",
+      "classes": ["yaml"],
+      "attributes": [["data-mode", "literal"]],
+      "text": "type: comparison\nlabel: must-not-be-decoded\n\nbody: |\n  \\end{HypoCode}\n    keep indentation"
+    },
+    {
+      "identifier": "ordinary-python",
+      "classes": ["python"],
+      "attributes": [["data-mode", "literal"], ["linenos", "false"]],
+      "text": "def example():\n    first = 1\n\n    second = r\"\\HypoKeep{raw_text}\""
+    },
+    {
+      "identifier": "nested-yaml",
+      "classes": ["yaml"],
+      "attributes": [["data-role", "author-content"]],
+      "text": "type: rubric\n\n  \\end{HypoCodeBlock}"
+    }
+  ]
+}

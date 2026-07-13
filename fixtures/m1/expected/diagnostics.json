@@ -1,0 +1,48 @@
+{
+  "strict_style": {
+    "code": "LEGACY_RENDERER_ATTRIBUTE",
+    "rule_id": "compatibility.question.style",
+    "severity": "error"
+  },
+  "compatibility_style_value": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.question.style",
+    "severity": "error",
+    "expected_contains": ["text"]
+  },
+  "unknown_directive": {
+    "code": "UNKNOWN_DIRECTIVE",
+    "rule_id": "surface.directive.known",
+    "severity": "error",
+    "source_range": {
+      "start": {"byte_offset": 5, "line": 1, "column": 6},
+      "end": {"byte_offset": 13, "line": 1, "column": 14}
+    },
+    "actual": "mystery",
+    "expected_contains": ["question"]
+  },
+  "unknown_attribute": {
+    "code": "UNKNOWN_ATTRIBUTE",
+    "rule_id": "surface.attribute.known",
+    "severity": "error",
+    "source_range": {
+      "start": {"byte_offset": 41, "line": 1, "column": 42},
+      "end": {"byte_offset": 56, "line": 1, "column": 57}
+    },
+    "actual": {"attribute": "mystery", "value": "value"},
+    "expected_contains": ["title", "label", "numbered"]
+  },
+  "pandoc_version": {
+    "code": "PANDOC_VERSION_UNSUPPORTED",
+    "rule_id": "protocol.pandoc.version",
+    "severity": "error",
+    "source_range": null,
+    "expected_contains": ["3.10"]
+  },
+  "contract": {
+    "code": "CONTRACT_INVALID",
+    "rule_id": "protocol.contract.valid",
+    "severity": "error",
+    "source_range": null
+  }
+}

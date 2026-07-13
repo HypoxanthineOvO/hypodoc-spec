@@ -8,15 +8,19 @@ table-heavy technical notes.
 
 ## Status
 
-This repository is an early draft specification. The current public target is
-HypoDoc Markdown 0.1.
+This repository is the semantic authority for the HypoDoc Markdown
+`0.2.0-rc.1` candidate. The matching Python distribution version is
+`0.2.0rc1`; the IR protocol remains `hypodoc.ir/v1`.
 
-The first implementation is `hypodoc-latex`, a LaTeX/PDF renderer and CLI that
-can convert HypoDoc Markdown to reviewable TeX and compiled PDF output.
+This local candidate is for downstream renderer evaluation. It is not a stable
+release and makes no renderer, PDF, TeX, or Hypo-LaTeX validation claim.
 
 ## Repository Contents
 
-- `spec/hypodoc-markdown.md`: the current HypoDoc Markdown 0.1 draft.
+- `spec/hypodoc-markdown.md`: the normative candidate specification.
+- `spec/migration.md`: source migration guidance.
+- `spec/ai-authoring.md`: registry-led AI authoring guidance.
+- `spec/renderer-consumer-contract.md`: downstream renderer obligations.
 - `examples/`: small authoring examples.
 - `fixtures/`: compatibility fixtures intended for renderer test suites.
 
@@ -29,6 +33,11 @@ can convert HypoDoc Markdown to reviewable TeX and compiled PDF output.
   repositories.
 - Shared syntax, semantic block names, answer visibility semantics, and
   compatibility fixtures belong here.
+
+Run `hypodoc registry check` from the repository root to verify that all four
+candidate contract documents carry the exact registry-derived facts block.
+`hypodoc conformance --manifest PATH --report PATH` atomically persists the
+same canonical JSON line emitted on stdout.
 
 ## License
 

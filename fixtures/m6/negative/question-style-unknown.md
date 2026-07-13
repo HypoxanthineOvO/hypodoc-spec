@@ -1,0 +1,3 @@
+::: {.question style="invented"}
+Prompt.
+:::

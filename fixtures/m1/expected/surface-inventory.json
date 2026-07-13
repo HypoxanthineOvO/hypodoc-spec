@@ -1,0 +1,27 @@
+{
+  "spec_baseline": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+  "implementation_baseline": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+  "surfaces": {
+    "metadata": ["title", "subtitle", "author", "date", "theme", "answer_mode"],
+    "directives": [
+      "note", "tip", "warning", "summary", "objective", "info", "task",
+      "requirement", "deliverable", "checklist", "rubric", "question", "hint",
+      "answer", "solution", "qa", "figure", "table", "ref"
+    ],
+    "question_attributes": ["title", "label", "numbered", "style"],
+    "question_style_values": ["outline", "card", "plain", "text", "inline"],
+    "answer_mode_values": ["student", "review", "teacher"],
+    "figure_attributes": ["src", "caption", "label", "width", "placement"],
+    "table_keys": [
+      "type", "long", "density", "width", "caption", "label", "header",
+      "striped", "columns"
+    ],
+    "table_type_values": [
+      "default", "comparison", "checklist", "rubric", "cheatsheet", "compact", "long"
+    ],
+    "table_density_values": ["compact", "normal", "comfortable"],
+    "table_column_keys": ["align", "width", "weight"],
+    "table_alignment_values": ["left", "center", "right"],
+    "implementation_profiles": ["book", "article", "beamer", "cheatsheet"]
+  }
+}

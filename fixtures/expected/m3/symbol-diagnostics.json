@@ -1,0 +1,24 @@
+{
+  "diagnostics_contains": [
+    {
+      "code": "DUPLICATE_SYMBOL",
+      "rule_id": "symbol.definition.unique",
+      "severity": "error",
+      "source_range": {
+        "start": {"byte_offset": 73, "line": 4, "column": 26},
+        "end": {"byte_offset": 89, "line": 4, "column": 42}
+      },
+      "repair": {"kind": "replace", "replacement": "fig:same-2"}
+    },
+    {
+      "code": "DANGLING_REFERENCE",
+      "rule_id": "symbol.reference.resolved",
+      "severity": "error",
+      "source_range": {
+        "start": {"byte_offset": 106, "line": 7, "column": 11},
+        "end": {"byte_offset": 126, "line": 7, "column": 31}
+      },
+      "repair": {"kind": "replace", "replacement": "fig:same"}
+    }
+  ]
+}

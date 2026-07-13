@@ -1,0 +1,40 @@
+{
+  "open": {
+    "qa_id": "q-open",
+    "kind": "open",
+    "features": ["answer", "hint", "qa", "question", "solution"],
+    "answer_choices": null,
+    "retained": ["answer", "solution"]
+  },
+  "single": {
+    "qa_id": "q-single",
+    "kind": "single-choice",
+    "choice_order": ["choice-a", "choice-b"],
+    "selected": ["choice-a"],
+    "features": ["answer", "choice", "choices", "qa", "question"]
+  },
+  "multiple": {
+    "qa_id": "q-multiple",
+    "kind": "multiple-choice",
+    "choice_order": ["choice-a", "choice-b", "choice-c"],
+    "selected": ["choice-a", "choice-c"],
+    "features": ["answer", "choice", "choices", "qa", "question", "solution"],
+    "choice_a_block_types": ["Para", "BulletList", "Table", "CodeBlock"],
+    "codeblock": {
+      "identifier": "choice-code",
+      "classes": ["python"],
+      "attributes": [["data-role", "opaque"]],
+      "text": "line one\n\n  indented line\n::: {.choice #not-a-node correct=\"true\"}"
+    }
+  },
+  "multiple_reordered": {
+    "qa_id": "q-multiple",
+    "kind": "multiple-choice",
+    "choice_order": ["choice-c", "choice-b", "choice-a"],
+    "selected": ["choice-a", "choice-c"]
+  },
+  "standalone": {
+    "features": ["question"],
+    "forbidden_associated_features": ["qa", "hint", "answer", "solution"]
+  }
+}

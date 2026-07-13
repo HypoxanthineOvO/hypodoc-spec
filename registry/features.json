@@ -1,0 +1,1950 @@
+{
+  "$schema": "../schemas/feature-registry.schema.json",
+  "protocol": "hypodoc.registry/v1",
+  "spec_version": "0.2.0-rc.1",
+  "ir_version": "hypodoc.ir/v1",
+  "diagnostics_version": "hypodoc.diagnostics/v1",
+  "document": {
+    "metadata": {
+      "title": {
+        "feature_id": "metadata.title",
+        "type": "string",
+        "required": false
+      },
+      "subtitle": {
+        "feature_id": "metadata.subtitle",
+        "type": "string",
+        "required": false
+      },
+      "author": {
+        "feature_id": "metadata.author",
+        "type": "string",
+        "required": false
+      },
+      "date": {
+        "feature_id": "metadata.date",
+        "type": "string",
+        "required": false
+      },
+      "profile": {
+        "feature_id": "profile",
+        "type": "enum",
+        "values": [
+          "core",
+          "book",
+          "article",
+          "beamer"
+        ],
+        "default": "core",
+        "required": false
+      }
+    },
+    "compatibility": {
+      "metadata": {
+        "theme": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "plain",
+            "classic-readable",
+            "tech-minimal",
+            "warm-handbook",
+            "academic-clean"
+          ]
+        },
+        "answer_mode": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "student",
+            "review",
+            "teacher"
+          ]
+        },
+        "layout": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "standard",
+            "cheatsheet"
+          ]
+        },
+        "palette": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "red",
+            "blue",
+            "yellow",
+            "gray",
+            "mono"
+          ]
+        },
+        "aspectratio": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "43",
+            "54",
+            "149",
+            "1610",
+            "169",
+            "32"
+          ]
+        },
+        "footline": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accepted_values": [
+            "full",
+            "page",
+            "none"
+          ]
+        },
+        "logo": {
+          "kind": "renderer_hint",
+          "rule_id": "compatibility.metadata.renderer",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "remove",
+          "accept_any_string": true
+        },
+        "document_type": {
+          "kind": "alias",
+          "rule_id": "compatibility.metadata.profile",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "replace",
+          "canonical_field": "profile",
+          "accepted_values": [
+            "book",
+            "article",
+            "beamer",
+            "longform",
+            "tutorial",
+            "manual",
+            "handbook",
+            "handout",
+            "short",
+            "presentation",
+            "slides"
+          ],
+          "value_map": {
+            "book": "book",
+            "article": "article",
+            "beamer": "beamer",
+            "longform": "book",
+            "tutorial": "book",
+            "manual": "article",
+            "handbook": "article",
+            "handout": "article",
+            "short": "article",
+            "presentation": "beamer",
+            "slides": "beamer"
+          }
+        },
+        "documentclass": {
+          "kind": "alias",
+          "rule_id": "compatibility.metadata.profile",
+          "namespace": "hypolatex.renderer-hints/v1",
+          "canonical_action": "replace",
+          "canonical_field": "profile",
+          "accepted_values": [
+            "book",
+            "article",
+            "beamer"
+          ],
+          "value_map": {
+            "book": "book",
+            "article": "article",
+            "beamer": "beamer"
+          }
+        }
+      }
+    }
+  },
+  "profiles": [
+    {
+      "id": "core",
+      "status": "implemented",
+      "guidance": {
+        "use_when": "No renderer shape is part of document semantics.",
+        "not_when": "A renderer profile is intentionally selected.",
+        "contrast_with": [
+          "book",
+          "article",
+          "beamer"
+        ]
+      }
+    },
+    {
+      "id": "book",
+      "status": "implemented",
+      "guidance": {
+        "use_when": "The semantic document is long-form book content.",
+        "not_when": "The document is a short article or slide deck.",
+        "contrast_with": [
+          "article",
+          "beamer"
+        ]
+      }
+    },
+    {
+      "id": "article",
+      "status": "implemented",
+      "guidance": {
+        "use_when": "The semantic document is article-length content.",
+        "not_when": "The document is a book or slide deck.",
+        "contrast_with": [
+          "book",
+          "beamer"
+        ]
+      }
+    },
+    {
+      "id": "beamer",
+      "status": "implemented",
+      "guidance": {
+        "use_when": "The semantic document is a presentation profile.",
+        "not_when": "The document is continuous prose.",
+        "contrast_with": [
+          "book",
+          "article"
+        ]
+      }
+    }
+  ],
+  "features": [
+    {
+      "id": "note",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "note",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Add a neutral aside.",
+        "not_when": "The content is a warning or actionable tip.",
+        "contrast_with": [
+          "tip",
+          "warning",
+          "summary"
+        ]
+      }
+    },
+    {
+      "id": "tip",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "tip",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Offer a helpful recommendation.",
+        "not_when": "The content is mandatory or hazardous.",
+        "contrast_with": [
+          "note",
+          "warning",
+          "requirement"
+        ]
+      }
+    },
+    {
+      "id": "warning",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "warning",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Identify a risk or caution.",
+        "not_when": "The content is neutral context.",
+        "contrast_with": [
+          "note",
+          "tip",
+          "requirement"
+        ]
+      }
+    },
+    {
+      "id": "summary",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "summary",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Recap prior content.",
+        "not_when": "Introduce new requirements.",
+        "contrast_with": [
+          "note",
+          "objective"
+        ]
+      }
+    },
+    {
+      "id": "objective",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "objective",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "State an intended outcome.",
+        "not_when": "Describe an action or artifact.",
+        "contrast_with": [
+          "task",
+          "deliverable"
+        ]
+      }
+    },
+    {
+      "id": "info",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "info",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Provide project context or assumptions.",
+        "not_when": "Specify mandatory acceptance criteria.",
+        "contrast_with": [
+          "requirement",
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "task",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "task",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Describe a work unit or action.",
+        "not_when": "Describe only an outcome or artifact.",
+        "contrast_with": [
+          "objective",
+          "deliverable"
+        ]
+      }
+    },
+    {
+      "id": "requirement",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "requirement",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "State a mandatory constraint.",
+        "not_when": "Offer optional advice.",
+        "contrast_with": [
+          "tip",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "id": "deliverable",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "deliverable",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Name an artifact or evidence to provide.",
+        "not_when": "Describe the work needed to create it.",
+        "contrast_with": [
+          "task",
+          "objective"
+        ]
+      }
+    },
+    {
+      "id": "checklist",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "checklist",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "List completion checks.",
+        "not_when": "Score quality dimensions.",
+        "contrast_with": [
+          "rubric",
+          "task"
+        ]
+      }
+    },
+    {
+      "id": "rubric",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "rubric",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Define evaluation or acceptance criteria.",
+        "not_when": "List binary completion checks.",
+        "contrast_with": [
+          "checklist",
+          "requirement"
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "question",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": false
+        },
+        "numbered": {
+          "type": "enum",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "style": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.question.style",
+            "accepted_values": [
+              "outline",
+              "card",
+              "plain",
+              "text",
+              "inline"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "document",
+            "qa"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        },
+        {
+          "kind": "symbol_definition",
+          "rule_id": "symbol.definition.unique",
+          "attribute": "label"
+        }
+      ],
+      "guidance": {
+        "use_when": "Ask a reader-facing prompt, either standalone or inside one qa item.",
+        "not_when": "Provide guidance, correctness, or worked reasoning.",
+        "contrast_with": [
+          "qa",
+          "hint",
+          "answer",
+          "solution"
+        ]
+      }
+    },
+    {
+      "id": "hint",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "hint",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "style": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.question.style",
+            "accepted_values": [
+              "outline",
+              "card",
+              "plain",
+              "text",
+              "inline"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Give guidance without revealing the answer.",
+        "not_when": "State the expected answer.",
+        "contrast_with": [
+          "question",
+          "answer",
+          "solution"
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "layer": "assessment",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "answer",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "choices": {
+          "type": "id_ref_list",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "style": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.question.style",
+            "accepted_values": [
+              "outline",
+              "card",
+              "plain",
+              "text",
+              "inline"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "qa"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        },
+        {
+          "kind": "ancestor_attribute_cardinality",
+          "rule_id": "structure.cardinality.valid",
+          "attribute": "choices",
+          "ancestor_feature": "qa",
+          "ancestor_attribute": "kind",
+          "cases": {
+            "open": {
+              "min": 0,
+              "max": 0,
+              "present": false
+            },
+            "single-choice": {
+              "min": 1,
+              "max": 1
+            },
+            "multiple-choice": {
+              "min": 1
+            }
+          }
+        },
+        {
+          "kind": "symbol_reference",
+          "rule_id": "symbol.reference.resolved",
+          "attribute": "choices",
+          "target_feature": "choice",
+          "scope_ancestor": "qa"
+        }
+      ],
+      "guidance": {
+        "use_when": "Provide the retained answer for one qa; use choices only for stable choice-ID correctness.",
+        "not_when": "Correctness is being expressed by position, display label, or a choice-local flag.",
+        "contrast_with": [
+          "choice",
+          "solution",
+          "hint"
+        ]
+      }
+    },
+    {
+      "id": "solution",
+      "layer": "assessment",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "solution",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "style": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.question.style",
+            "accepted_values": [
+              "outline",
+              "card",
+              "plain",
+              "text",
+              "inline"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "qa"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        }
+      ],
+      "guidance": {
+        "use_when": "Provide retained worked reasoning for one qa item.",
+        "not_when": "Only concise correctness references are needed.",
+        "contrast_with": [
+          "answer",
+          "hint"
+        ]
+      }
+    },
+    {
+      "id": "qa",
+      "layer": "assessment",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "qa",
+        "additional_classes": [],
+        "allow_identifier": true
+      },
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "open",
+            "single-choice",
+            "multiple-choice"
+          ],
+          "required": true
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "style": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.question.style",
+            "accepted_values": [
+              "outline",
+              "card",
+              "plain",
+              "text",
+              "inline"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        },
+        "normalization": {
+          "namespace": "hypodoc.assessment-compatibility/v1",
+          "accepted_shapes": [
+            "grouped-open",
+            "ungrouped-open"
+          ]
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "required_identifier",
+          "rule_id": "surface.identifier.required",
+          "replacement": "#qa-id"
+        },
+        {
+          "kind": "required_attributes",
+          "rule_id": "surface.attribute.required",
+          "attributes": [
+            "kind"
+          ]
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "document"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "semantic_children",
+          "allowed_children": [
+            "question",
+            "hint",
+            "choices",
+            "answer",
+            "solution"
+          ]
+        },
+        {
+          "kind": "conditional_child_cardinality",
+          "rule_id": "structure.cardinality.valid",
+          "attribute": "kind",
+          "cases": {
+            "open": {
+              "question": {
+                "min": 1,
+                "max": 1
+              },
+              "choices": {
+                "max": 0
+              },
+              "hint": {
+                "max": 1
+              },
+              "answer": {
+                "max": 1
+              },
+              "solution": {
+                "max": 1
+              }
+            },
+            "single-choice": {
+              "question": {
+                "min": 1,
+                "max": 1
+              },
+              "choices": {
+                "min": 1,
+                "max": 1
+              },
+              "hint": {
+                "max": 1
+              },
+              "answer": {
+                "min": 1,
+                "max": 1
+              },
+              "solution": {
+                "max": 1
+              }
+            },
+            "multiple-choice": {
+              "question": {
+                "min": 1,
+                "max": 1
+              },
+              "choices": {
+                "min": 1,
+                "max": 1
+              },
+              "hint": {
+                "max": 1
+              },
+              "answer": {
+                "min": 1,
+                "max": 1
+              },
+              "solution": {
+                "max": 1
+              }
+            }
+          }
+        },
+        {
+          "kind": "symbol_definition",
+          "rule_id": "symbol.definition.unique",
+          "field": "source_id"
+        }
+      ],
+      "guidance": {
+        "use_when": "Group one stable-ID open, single-choice, or multiple-choice assessment item.",
+        "not_when": "A standalone prompt has no associated hint, answer, or solution.",
+        "contrast_with": [
+          "question",
+          "choices",
+          "answer"
+        ]
+      }
+    },
+    {
+      "id": "figure",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "figure",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "src": {
+          "type": "string",
+          "required": true
+        },
+        "caption": {
+          "type": "string",
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {
+          "width": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.figure.renderer",
+            "accepted_values": [
+              "0.92",
+              "0.86",
+              "1.0"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          },
+          "placement": {
+            "kind": "renderer_hint",
+            "rule_id": "compatibility.figure.renderer",
+            "accepted_values": [
+              "H",
+              "htbp",
+              "fixed",
+              "here",
+              "float"
+            ],
+            "namespace": "hypolatex.renderer-hints/v1",
+            "canonical_action": "remove"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "required_attributes",
+          "rule_id": "surface.attribute.required",
+          "attributes": [
+            "src"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "empty"
+        },
+        {
+          "kind": "symbol_definition",
+          "rule_id": "symbol.definition.unique",
+          "attribute": "label"
+        }
+      ],
+      "guidance": {
+        "use_when": "Declare a semantic local figure asset.",
+        "not_when": "Only renderer layout is being requested.",
+        "contrast_with": [
+          "ref"
+        ]
+      }
+    },
+    {
+      "id": "ref",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "ref",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {
+        "target": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "required_attributes",
+          "rule_id": "surface.attribute.required",
+          "attributes": [
+            "target"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "empty"
+        },
+        {
+          "kind": "symbol_reference",
+          "rule_id": "symbol.reference.resolved",
+          "attribute": "target"
+        }
+      ],
+      "guidance": {
+        "use_when": "Reference a declared semantic label.",
+        "not_when": "The target has no declared symbol.",
+        "contrast_with": [
+          "figure",
+          "question"
+        ]
+      }
+    },
+    {
+      "id": "choices",
+      "layer": "assessment",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "choices",
+        "additional_classes": [],
+        "allow_identifier": false
+      },
+      "attributes": {},
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "qa"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "semantic_children",
+          "allowed_children": [
+            "choice"
+          ]
+        },
+        {
+          "kind": "child_cardinality",
+          "rule_id": "structure.cardinality.valid",
+          "children": {
+            "choice": {
+              "min": 1
+            }
+          }
+        }
+      ],
+      "guidance": {
+        "use_when": "Contain the source-ordered choices for one structured qa item.",
+        "not_when": "The qa kind is open or renderer layout is being specified.",
+        "contrast_with": [
+          "choice",
+          "question",
+          "answer"
+        ]
+      }
+    },
+    {
+      "id": "choice",
+      "layer": "assessment",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "choice",
+        "additional_classes": [],
+        "allow_identifier": true
+      },
+      "attributes": {},
+      "compatibility": {
+        "attributes": {}
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "required_identifier",
+          "rule_id": "surface.identifier.required",
+          "replacement": "#choice-id"
+        },
+        {
+          "kind": "parent",
+          "rule_id": "structure.parent.valid",
+          "allowed": [
+            "choices"
+          ]
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "blocks"
+        },
+        {
+          "kind": "symbol_definition",
+          "rule_id": "symbol.definition.unique",
+          "field": "source_id"
+        }
+      ],
+      "guidance": {
+        "use_when": "Provide one arbitrary-block option with an explicit stable ID.",
+        "not_when": "Expressing correctness, display order labels, or renderer styling.",
+        "contrast_with": [
+          "choices",
+          "answer",
+          "question"
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "layer": "semantic",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented",
+      "syntax": {
+        "kind": "pandoc_div",
+        "canonical_class": "table",
+        "additional_classes": [],
+        "allow_identifier": true
+      },
+      "attributes": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "default",
+            "comparison",
+            "checklist",
+            "rubric"
+          ],
+          "default": "default",
+          "required": false
+        },
+        "caption": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "compatibility": {
+        "attributes": {},
+        "decoder": {
+          "id": "table-leading-yaml/v1",
+          "language": "yaml",
+          "rule_id": "compatibility.table.yaml",
+          "renderer_namespace": "hypolatex.renderer-hints/v1",
+          "provenance_namespace": "hypodoc.table-compatibility/v1",
+          "canonical_attribute_order": [
+            "kind",
+            "caption"
+          ],
+          "fields": {
+            "type": {
+              "type": "table_kind",
+              "target": "canonical_or_renderer",
+              "attribute": "kind",
+              "sidecar_key": "table.type",
+              "semantic_values": [
+                "default",
+                "comparison",
+                "checklist",
+                "rubric"
+              ],
+              "renderer_values": [
+                "cheatsheet",
+                "compact",
+                "long"
+              ],
+              "default": "default"
+            },
+            "long": {
+              "type": "boolean",
+              "target": "renderer",
+              "sidecar_key": "table.long"
+            },
+            "density": {
+              "type": "enum",
+              "target": "renderer",
+              "sidecar_key": "table.density",
+              "values": [
+                "compact",
+                "normal",
+                "comfortable"
+              ]
+            },
+            "width": {
+              "type": "positive_decimal",
+              "target": "renderer",
+              "sidecar_key": "table.width"
+            },
+            "caption": {
+              "type": "string",
+              "target": "attribute",
+              "attribute": "caption"
+            },
+            "label": {
+              "type": "stable_identifier",
+              "target": "identifier"
+            },
+            "header": {
+              "type": "boolean",
+              "target": "renderer",
+              "sidecar_key": "table.header"
+            },
+            "striped": {
+              "type": "boolean",
+              "target": "renderer",
+              "sidecar_key": "table.striped"
+            },
+            "columns": {
+              "type": "columns",
+              "target": "renderer",
+              "fields": {
+                "align": {
+                  "type": "enum",
+                  "target": "renderer",
+                  "values": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
+                "width": {
+                  "type": "positive_decimal",
+                  "target": "renderer"
+                },
+                "weight": {
+                  "type": "positive_decimal",
+                  "target": "renderer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "constraints": [
+        {
+          "kind": "known_attributes",
+          "rule_id": "surface.attribute.known"
+        },
+        {
+          "kind": "required_identifier",
+          "rule_id": "surface.identifier.required",
+          "replacement": "#table-id"
+        },
+        {
+          "kind": "content_model",
+          "rule_id": "structure.content.valid",
+          "model": "pandoc_blocks",
+          "allowed_blocks": [
+            "Table"
+          ]
+        },
+        {
+          "kind": "block_cardinality",
+          "rule_id": "structure.cardinality.valid",
+          "blocks": {
+            "Table": {
+              "min": 1,
+              "max": 1
+            }
+          }
+        },
+        {
+          "kind": "symbol_definition",
+          "rule_id": "symbol.definition.unique",
+          "field": "source_id"
+        }
+      ],
+      "guidance": {
+        "use_when": "Give one ordinary Pandoc table stable semantic identity, an optional caption, and a default, comparison, checklist, or rubric role.",
+        "not_when": "Only renderer width, density, pagination, striping, or column layout is intended.",
+        "contrast_with": [
+          "figure",
+          "checklist",
+          "rubric"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "surface.directive.known",
+      "code": "UNKNOWN_DIRECTIVE",
+      "severity": "error"
+    },
+    {
+      "id": "surface.attribute.known",
+      "code": "UNKNOWN_ATTRIBUTE",
+      "severity": "error"
+    },
+    {
+      "id": "surface.attribute.required",
+      "code": "ATTRIBUTE_REQUIRED",
+      "severity": "error"
+    },
+    {
+      "id": "surface.attribute.value",
+      "code": "ATTRIBUTE_VALUE_INVALID",
+      "severity": "error"
+    },
+    {
+      "id": "surface.identifier.required",
+      "code": "IDENTIFIER_REQUIRED",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.question.style",
+      "canonical_code": "LEGACY_RENDERER_ATTRIBUTE",
+      "compatibility_code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.figure.renderer",
+      "canonical_code": "LEGACY_RENDERER_ATTRIBUTE",
+      "compatibility_code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.metadata.renderer",
+      "canonical_code": "LEGACY_RENDERER_ATTRIBUTE",
+      "compatibility_code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.metadata.profile",
+      "canonical_code": "LEGACY_RENDERER_ATTRIBUTE",
+      "compatibility_code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.table.yaml",
+      "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+      "severity": "error"
+    },
+    {
+      "id": "structure.content.valid",
+      "code": "CONTENT_MODEL_INVALID",
+      "severity": "error"
+    },
+    {
+      "id": "structure.cardinality.valid",
+      "code": "CARDINALITY_INVALID",
+      "severity": "error"
+    },
+    {
+      "id": "structure.parent.valid",
+      "code": "PARENT_INVALID",
+      "severity": "error"
+    },
+    {
+      "id": "symbol.definition.unique",
+      "code": "DUPLICATE_SYMBOL",
+      "severity": "error"
+    },
+    {
+      "id": "symbol.reference.resolved",
+      "code": "DANGLING_REFERENCE",
+      "severity": "error"
+    },
+    {
+      "id": "compatibility.assessment.association",
+      "code": "AMBIGUOUS_LEGACY_ASSOCIATION",
+      "severity": "error"
+    },
+    {
+      "id": "source.alignment.unique",
+      "code": "SOURCE_INDEX_ALIGNMENT_FAILED",
+      "severity": "error"
+    },
+    {
+      "id": "source.container.supported",
+      "code": "SOURCE_INDEX_UNSUPPORTED_CONTAINER",
+      "severity": "error"
+    },
+    {
+      "id": "source.fence.closed",
+      "code": "SOURCE_INDEX_UNCLOSED_FENCE",
+      "severity": "error"
+    },
+    {
+      "id": "source.metadata.unique",
+      "code": "DUPLICATE_METADATA_KEY",
+      "severity": "error"
+    },
+    {
+      "id": "source.frontmatter.initial",
+      "code": "SOURCE_INDEX_UNSUPPORTED_CONTAINER",
+      "severity": "error"
+    }
+  ],
+  "coverage": {
+    "protocol": "hypodoc.coverage-authority/v1",
+    "resources": {
+      "fixtures": [
+        "m1/canonical/question.md",
+        "m1/compatibility/question-style-text.md",
+        "m1/negative/unknown-attribute.md",
+        "m1/negative/unknown-directive.md",
+        "m1/protocol/codeblock.md",
+        "m1/protocol/malformed-manifest.json",
+        "m2/negative/ambiguous-alignment.md",
+        "m2/negative/duplicate-metadata.md",
+        "m2/negative/later-metadata.md",
+        "m2/negative/list-directive.md",
+        "m2/negative/malformed-yaml.md",
+        "m2/negative/multi-error.md",
+        "m2/negative/nested-unknown-attributes.md",
+        "m2/negative/quote-directive.md",
+        "m2/negative/unclosed-fence.md",
+        "m2/positive/code-pseudo-backtick.md",
+        "m2/positive/code-pseudo-tilde.md",
+        "m2/positive/indented-code-pseudo.md",
+        "m2/positive/nested-variable-fences.md",
+        "m2/positive/repeated-nodes.md",
+        "m3/canonical/figure.md",
+        "m3/canonical/metadata-profile.md",
+        "m3/canonical/question.md",
+        "m3/capability/compatible.json",
+        "m3/compatibility/renderer-document.md",
+        "m3/core-feature-cases.json",
+        "m3/negative/symbols.md",
+        "m4/canonical/legacy-open-replacement.md",
+        "m4/canonical/multiple-reordered.md",
+        "m4/canonical/multiple.md",
+        "m4/canonical/open.md",
+        "m4/canonical/single.md",
+        "m4/canonical/standalone-question.md",
+        "m4/compatibility/ambiguous-open.md",
+        "m4/compatibility/legacy-open.md",
+        "m4/negative/associated-answer-outside-qa.md",
+        "m4/negative/choices-ordinary-content.md",
+        "m4/negative/dangling-answer-ref.md",
+        "m4/negative/duplicate-choice-id.md",
+        "m4/negative/duplicate-choices.md",
+        "m4/negative/duplicate-question.md",
+        "m4/negative/empty-choices.md",
+        "m4/negative/forbidden-correct.md",
+        "m4/negative/invalid-kind.md",
+        "m4/negative/missing-choice-id.md",
+        "m4/negative/missing-choices.md",
+        "m4/negative/missing-kind.md",
+        "m4/negative/missing-qa-id.md",
+        "m4/negative/missing-question.md",
+        "m4/negative/multiple-missing-selection.md",
+        "m4/negative/open-with-choices.md",
+        "m4/negative/qa-ordinary-content.md",
+        "m4/negative/single-missing-selection.md",
+        "m4/negative/single-multiple-selected.md",
+        "m4/negative/wrong-parent.md",
+        "m5/canonical/comparison.md",
+        "m5/canonical/default.md",
+        "m5/compatibility/legacy-comparison.md",
+        "m5/negative/extra-block.md",
+        "m5/negative/extra-legacy-config.md",
+        "m5/negative/invalid-kind.md",
+        "m5/negative/malformed-legacy-config.md",
+        "m5/negative/missing-id.md",
+        "m5/negative/missing-table.md",
+        "m5/negative/multiple-tables.md",
+        "m5/negative/non-leading-legacy-config.md",
+        "m5/negative/non-yaml-leading-config.md",
+        "m5/negative/strict-yaml-config.md",
+        "m5/negative/unknown-legacy-key.md",
+        "m5/negative/unknown-legacy-value.md",
+        "m5/opaque/codeblocks.md",
+        "m5/ordinary/table.md",
+        "m6/canonical/full-surface.md",
+        "m6/capability/compatible.json",
+        "m6/capability/m3-compatible.json",
+        "m6/capability/schema-invalid.json",
+        "m6/compatibility/figure-width.md",
+        "m6/conformance/malformed-manifest.json",
+        "m6/conformance/mismatch-expected.json",
+        "m6/negative/checklist-unknown-attribute.md",
+        "m6/negative/deliverable-unknown-attribute.md",
+        "m6/negative/figure-missing-src.md",
+        "m6/negative/figure-width-unknown.md",
+        "m6/negative/hint-unknown-attribute.md",
+        "m6/negative/info-unknown-attribute.md",
+        "m6/negative/metadata-profile-alias-unknown.md",
+        "m6/negative/metadata-theme-unknown.md",
+        "m6/negative/note-unknown-attribute.md",
+        "m6/negative/objective-unknown-attribute.md",
+        "m6/negative/question-style-unknown.md",
+        "m6/negative/requirement-unknown-attribute.md",
+        "m6/negative/rubric-unknown-attribute.md",
+        "m6/negative/solution-outside-qa.md",
+        "m6/negative/summary-unknown-attribute.md",
+        "m6/negative/task-unknown-attribute.md",
+        "m6/negative/tip-unknown-attribute.md",
+        "m6/negative/warning-unknown-attribute.md",
+        "minimal.md",
+        "negative/core/unknown-attribute.md"
+      ],
+      "goldens": [
+        "expected/m2/unicode-range.json",
+        "expected/m2/unknown-attribute.json",
+        "expected/m3/canonical-figure.json",
+        "expected/m3/canonical-metadata-note.json",
+        "expected/m3/canonical-question.json",
+        "expected/m3/compatibility-renderer-document.json",
+        "expected/m3/core-surface.json",
+        "expected/m3/negotiation-stages.json",
+        "expected/m3/negotiation-success.json",
+        "expected/m3/symbol-diagnostics.json",
+        "expected/m4/ambiguous-conformance.json",
+        "expected/m4/dangling-conformance.json",
+        "expected/m4/diagnostics.json",
+        "expected/m4/multiple-conformance.json",
+        "expected/m4/open-conformance.json",
+        "expected/m4/positive.json",
+        "expected/m4/single-conformance.json",
+        "expected/m5/canonical-comparison.json",
+        "expected/m5/codeblock-fidelity.json",
+        "expected/m5/diagnostics.json",
+        "expected/m5/legacy-comparison.json",
+        "expected/m5/ordinary-table.json",
+        "expected/m6/compatibility.json",
+        "expected/m6/core-features.json",
+        "expected/m6/diagnostics.json",
+        "expected/m6/negotiation.json",
+        "m1/expected/canonical-question.json",
+        "m1/expected/codeblock.json",
+        "m1/expected/compatibility-question.json",
+        "m1/expected/diagnostics.json",
+        "m1/expected/surface-inventory.json"
+      ],
+      "schemas": [
+        "../schemas/capability-manifest.schema.json",
+        "../schemas/diagnostics.schema.json",
+        "../schemas/feature-registry.schema.json",
+        "../schemas/fixture-manifest.schema.json",
+        "../schemas/ir.schema.json"
+      ]
+    },
+    "handlers": [
+      {
+        "id": "ancestor_attribute_cardinality",
+        "category": "constraint",
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      {
+        "id": "assessment_compatibility",
+        "category": "constraint",
+        "rules": [
+          "compatibility.assessment.association"
+        ]
+      },
+      {
+        "id": "attribute_value",
+        "category": "constraint",
+        "rules": [
+          "surface.attribute.value"
+        ]
+      },
+      {
+        "id": "block_cardinality",
+        "category": "constraint",
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      {
+        "id": "capability_negotiation",
+        "category": "service",
+        "rules": []
+      },
+      {
+        "id": "child_cardinality",
+        "category": "constraint",
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      {
+        "id": "conditional_child_cardinality",
+        "category": "constraint",
+        "rules": [
+          "structure.cardinality.valid"
+        ]
+      },
+      {
+        "id": "conformance_manifest",
+        "category": "service",
+        "rules": []
+      },
+      {
+        "id": "content_model",
+        "category": "constraint",
+        "rules": [
+          "structure.content.valid"
+        ]
+      },
+      {
+        "id": "document_compatibility",
+        "category": "constraint",
+        "rules": [
+          "compatibility.metadata.profile",
+          "compatibility.metadata.renderer"
+        ]
+      },
+      {
+        "id": "known_attributes",
+        "category": "constraint",
+        "rules": [
+          "surface.attribute.known"
+        ]
+      },
+      {
+        "id": "known_directive",
+        "category": "constraint",
+        "rules": [
+          "surface.directive.known"
+        ]
+      },
+      {
+        "id": "node_compatibility",
+        "category": "constraint",
+        "rules": [
+          "compatibility.figure.renderer",
+          "compatibility.question.style"
+        ]
+      },
+      {
+        "id": "parent",
+        "category": "constraint",
+        "rules": [
+          "structure.parent.valid"
+        ]
+      },
+      {
+        "id": "required_attributes",
+        "category": "constraint",
+        "rules": [
+          "surface.attribute.required"
+        ]
+      },
+      {
+        "id": "required_identifier",
+        "category": "constraint",
+        "rules": [
+          "surface.identifier.required"
+        ]
+      },
+      {
+        "id": "source_alignment",
+        "category": "constraint",
+        "rules": [
+          "source.alignment.unique"
+        ]
+      },
+      {
+        "id": "source_index",
+        "category": "constraint",
+        "rules": [
+          "source.container.supported",
+          "source.fence.closed",
+          "source.frontmatter.initial",
+          "source.metadata.unique"
+        ]
+      },
+      {
+        "id": "symbol_definition",
+        "category": "constraint",
+        "rules": [
+          "symbol.definition.unique"
+        ]
+      },
+      {
+        "id": "symbol_reference",
+        "category": "constraint",
+        "rules": [
+          "symbol.reference.resolved"
+        ]
+      },
+      {
+        "id": "table_compatibility_decoder",
+        "category": "constraint",
+        "rules": [
+          "compatibility.table.yaml"
+        ]
+      }
+    ]
+  }
+}

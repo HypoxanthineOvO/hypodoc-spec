@@ -1,0 +1,16 @@
+{
+  "figure_renderer": {
+    "protocol": "hypodoc.ir/v1",
+    "validation_mode": "compatibility",
+    "features_used": ["figure"],
+    "figure": {
+      "feature_id": "figure",
+      "attributes_contains": {"src": "figure.png"}
+    }
+  },
+  "assessment_association": {
+    "protocol": "hypodoc.ir/v1",
+    "validation_mode": "compatibility",
+    "features_used": ["answer", "hint", "qa", "question", "solution"]
+  }
+}

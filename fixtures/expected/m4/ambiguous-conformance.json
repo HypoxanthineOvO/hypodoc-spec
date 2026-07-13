@@ -1,0 +1,5 @@
+{
+  "code": "AMBIGUOUS_LEGACY_ASSOCIATION",
+  "rule_id": "compatibility.assessment.association",
+  "severity": "error"
+}

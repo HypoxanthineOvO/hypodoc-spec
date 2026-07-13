@@ -1,0 +1,23 @@
+{
+  "missing-qa-id": {"code": "IDENTIFIER_REQUIRED", "rule_id": "surface.identifier.required", "line": 1, "repair_kind": "replace"},
+  "missing-kind": {"code": "ATTRIBUTE_REQUIRED", "rule_id": "surface.attribute.required", "line": 1, "repair_kind": "replace"},
+  "invalid-kind": {"code": "ATTRIBUTE_VALUE_INVALID", "rule_id": "surface.attribute.value", "line": 1, "repair_kind": "replace"},
+  "missing-choice-id": {"code": "IDENTIFIER_REQUIRED", "rule_id": "surface.identifier.required", "line": 6, "repair_kind": "replace"},
+  "duplicate-choice-id": {"code": "DUPLICATE_SYMBOL", "rule_id": "symbol.definition.unique", "line": 9, "repair_kind": "replace"},
+  "dangling-answer-ref": {"code": "DANGLING_REFERENCE", "rule_id": "symbol.reference.resolved", "line": 10, "repair_kind": "replace"},
+  "wrong-parent": {"code": "PARENT_INVALID", "rule_id": "structure.parent.valid", "line": 1, "repair_kind": "none"},
+  "duplicate-question": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 1, "repair_kind": "none"},
+  "missing-question": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 1, "repair_kind": "none"},
+  "empty-choices": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 5, "repair_kind": "none"},
+  "missing-choices": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 1, "repair_kind": "none"},
+  "duplicate-choices": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 1, "repair_kind": "none"},
+  "qa-ordinary-content": {"code": "CONTENT_MODEL_INVALID", "rule_id": "structure.content.valid", "line": 1, "repair_kind": "none"},
+  "choices-ordinary-content": {"code": "CONTENT_MODEL_INVALID", "rule_id": "structure.content.valid", "line": 5, "repair_kind": "none"},
+  "single-multiple-selected": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 13, "repair_kind": "none"},
+  "single-missing-selection": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 10, "repair_kind": "none"},
+  "multiple-missing-selection": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 10, "repair_kind": "none"},
+  "open-with-choices": {"code": "CARDINALITY_INVALID", "rule_id": "structure.cardinality.valid", "line": 1, "repair_kind": "none"},
+  "associated-answer-outside-qa": {"code": "PARENT_INVALID", "rule_id": "structure.parent.valid", "line": 4, "repair_kind": "none"},
+  "forbidden-correct": {"code": "UNKNOWN_ATTRIBUTE", "rule_id": "surface.attribute.known", "line": 6, "repair_kind": "remove"},
+  "ambiguous-open": {"code": "AMBIGUOUS_LEGACY_ASSOCIATION", "rule_id": "compatibility.assessment.association", "line": 1, "repair_kind": "none"}
+}

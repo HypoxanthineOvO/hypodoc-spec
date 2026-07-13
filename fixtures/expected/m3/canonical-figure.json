@@ -1,0 +1,14 @@
+{
+  "protocol": "hypodoc.ir/v1",
+  "pandoc_version": "3.10",
+  "pandoc_api_version": [1, 23, 1, 2],
+  "profile": "core",
+  "features_used": ["figure"],
+  "validation_mode": "canonical",
+  "figure": {
+    "ast_path": "/blocks/0",
+    "feature_id": "figure",
+    "attributes_contains": {"src": "figure.png", "caption": "A figure", "label": "fig:one"}
+  },
+  "compatibility_extensions": {}
+}

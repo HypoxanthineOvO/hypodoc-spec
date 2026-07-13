@@ -1,0 +1,12 @@
+{
+  "protocol": "hypodoc.capability/v1",
+  "renderer": "m6-contract-consumer",
+  "renderer_version": "0.1.0",
+  "spec_version_range": ">=9",
+  "ir_versions": [],
+  "pandoc_api_versions": [],
+  "profiles": [],
+  "features": [],
+  "extensions": [],
+  "semantic_rules": {"question": "renderer-owned"}
+}

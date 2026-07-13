@@ -1,0 +1,48 @@
+[project]
+name = "hypodoc"
+version = "0.2.0rc1"
+description = "Executable contracts and validator for HypoDoc Markdown"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.26,<5",
+    "packaging>=26,<27",
+    "typer>=0.12,<1.0",
+]
+
+[project.scripts]
+hypodoc = "hypodoc.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hypodoc"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "hypodoc/resources/schemas"
+"fixtures" = "hypodoc/resources/conformance"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/registry",
+    "/schemas",
+    "/compatibility",
+    "/fixtures",
+    "/spec",
+    "/scripts",
+    "/toolchains",
+    "/README.md",
+    "/pyproject.toml",
+    "/uv.lock",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

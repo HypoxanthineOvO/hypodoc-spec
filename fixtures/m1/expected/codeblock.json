@@ -1,0 +1,9 @@
+{
+  "identifier": "opaque",
+  "classes": ["python"],
+  "attributes": [
+    ["data-mode", "literal"],
+    ["linenos", "false"]
+  ],
+  "text": "def example():\n    first = 1\n\n    second = r\"\\HypoKeep{raw_text}\"\n    marker = '::: {.answer style=\"text\"}'"
+}

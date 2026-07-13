@@ -1,0 +1,13 @@
+{
+  "protocol": "hypodoc.ir/v1",
+  "pandoc_version": "3.10",
+  "pandoc_api_version": [1, 23, 1, 2],
+  "profile": "book",
+  "features_used": ["note"],
+  "validation_mode": "compatibility",
+  "note": {
+    "ast_path": "/blocks/0",
+    "feature_id": "note",
+    "attributes_contains": {"title": "Notice"}
+  }
+}

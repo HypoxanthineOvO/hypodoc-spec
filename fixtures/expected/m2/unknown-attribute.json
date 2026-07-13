@@ -1,0 +1,20 @@
+{
+  "protocol": "hypodoc.validation/v1",
+  "valid": false,
+  "exit_code": 1,
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_ATTRIBUTE",
+      "rule_id": "surface.attribute.known",
+      "severity": "error",
+      "source_range": {
+        "start": {"byte_offset": 29, "line": 1, "column": 30},
+        "end": {"byte_offset": 44, "line": 1, "column": 45}
+      },
+      "actual": {"attribute": "mystery", "value": "value"},
+      "expected": ["label", "numbered", "title"],
+      "repair": {"kind": "remove", "replacement": ""}
+    }
+  ],
+  "ir": null
+}

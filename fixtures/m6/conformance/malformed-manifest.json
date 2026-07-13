@@ -1,0 +1,8 @@
+{
+  "protocol": "hypodoc.fixture-manifest/v1",
+  "registry_digest": "sha256:d345f85960271816a83767d8822d2e220f1cd423061e21de6142d3d48cf21bd0",
+  "cases": "not-an-array",
+  "coverage": {
+    "protocol": "hypodoc.coverage/v1"
+  }
+}

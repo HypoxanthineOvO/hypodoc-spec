@@ -1,0 +1,61 @@
+{
+  "protocol": "hypodoc.ir/v1",
+  "spec_version": "0.2.0-rc.1",
+  "ir_version": "hypodoc.ir/v1",
+  "pandoc_version": "3.10",
+  "pandoc_api_version": [1, 23, 1, 2],
+  "profile": "article",
+  "features_used_contains": [
+    "answer",
+    "checklist",
+    "choice",
+    "choices",
+    "deliverable",
+    "figure",
+    "hint",
+    "info",
+    "note",
+    "objective",
+    "qa",
+    "question",
+    "ref",
+    "requirement",
+    "rubric",
+    "solution",
+    "summary",
+    "table",
+    "task",
+    "tip",
+    "warning"
+  ],
+  "answer": {"feature_id": "answer"},
+  "checklist": {"feature_id": "checklist"},
+  "choices": {"feature_id": "choices"},
+  "deliverable": {"feature_id": "deliverable"},
+  "figure": {"feature_id": "figure"},
+  "hint": {"feature_id": "hint"},
+  "info": {"feature_id": "info"},
+  "note": {"feature_id": "note"},
+  "objective": {"feature_id": "objective"},
+  "qa": {"feature_id": "qa"},
+  "question": {"feature_id": "question"},
+  "ref": {"feature_id": "ref"},
+  "requirement": {"feature_id": "requirement"},
+  "rubric": {"feature_id": "rubric"},
+  "solution": {"feature_id": "solution"},
+  "summary": {"feature_id": "summary"},
+  "table": {"feature_id": "table"},
+  "task": {"feature_id": "task"},
+  "tip": {"feature_id": "tip"},
+  "warning": {"feature_id": "warning"},
+  "semantic_nodes": {
+    "choice@/blocks/11/c/1/2/c/1/0": {
+      "feature_id": "choice",
+      "source_id": "m6-choice-a"
+    },
+    "choice@/blocks/11/c/1/2/c/1/1": {
+      "feature_id": "choice",
+      "source_id": "m6-choice-b"
+    }
+  }
+}

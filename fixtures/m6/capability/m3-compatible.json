@@ -1,0 +1,11 @@
+{
+  "protocol": "hypodoc.capability/v1",
+  "renderer": "m3-test-renderer",
+  "renderer_version": "1.0.0",
+  "spec_version_range": ">=0.2.0rc1,<0.2.1",
+  "ir_versions": ["hypodoc.ir/v1"],
+  "pandoc_api_versions": [[1, 23, 1, 2]],
+  "profiles": ["book"],
+  "features": ["note"],
+  "extensions": ["hypolatex.renderer-hints/v1"]
+}

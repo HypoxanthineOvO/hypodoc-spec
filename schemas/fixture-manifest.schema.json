@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hypodoc.dev/schemas/fixture-manifest.schema.json",
+  "type": "object",
+  "required": ["protocol", "registry_digest", "coverage", "cases"],
+  "allOf": [
+    {
+      "properties": {
+        "cases": {"contains": {"properties": {"mode": {"const": "canonical"}, "expected_exit_code": {"const": 0}}, "required": ["mode", "expected_exit_code"]}}
+      }
+    },
+    {
+      "properties": {
+        "cases": {"contains": {"properties": {"mode": {"const": "compatibility"}, "expected_exit_code": {"const": 0}}, "required": ["mode", "expected_exit_code"]}}
+      }
+    },
+    {
+      "properties": {
+        "cases": {"contains": {"properties": {"expected_exit_code": {"enum": [1, 2]}}, "required": ["expected_exit_code"]}}
+      }
+    }
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "protocol": {"const": "hypodoc.fixture-manifest/v1"},
+    "registry_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "cases": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "input", "mode", "expected_exit_code"],
+        "properties": {
+          "id": {"type": "string"},
+          "input": {"type": "string"},
+          "mode": {"enum": ["canonical", "compatibility"]},
+          "expected_exit_code": {"enum": [0, 1, 2]},
+          "tags": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "uniqueItems": true
+          },
+          "expected_result": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?![\\\\/])[^?#]+\\.json(?:#[^\\s]*)?$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "idList": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?![\\/]).+$"
+    },
+    "relativeRoot": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?![\\/]).+$"
+    },
+    "artifactRoots": {
+      "type": "object",
+      "required": ["fixtures", "goldens", "schemas"],
+      "properties": {
+        "fixtures": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/relativeRoot"}, "uniqueItems": true},
+        "goldens": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/relativeRoot"}, "uniqueItems": true},
+        "schemas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/relativeRoot"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "featureCoverage": {
+      "type": "object",
+      "required": ["rules", "handlers", "positive_cases", "negative_cases"],
+      "properties": {
+        "rules": {"$ref": "#/$defs/idList"},
+        "handlers": {"$ref": "#/$defs/idList"},
+        "positive_cases": {"$ref": "#/$defs/idList"},
+        "negative_cases": {"$ref": "#/$defs/idList"}
+      },
+      "additionalProperties": false
+    },
+    "ruleCoverage": {
+      "type": "object",
+      "required": ["handlers", "positive_cases", "negative_cases", "diagnostics"],
+      "properties": {
+        "handlers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "positive_cases": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "negative_cases": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "diagnostics": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "handlerCoverage": {
+      "type": "object",
+      "required": ["rules"],
+      "properties": {"rules": {"$ref": "#/$defs/idList"}},
+      "additionalProperties": false
+    },
+    "diagnosticCoverage": {
+      "type": "object",
+      "required": ["rules", "negative_cases"],
+      "properties": {
+        "rules": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "negative_cases": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "artifactOwners": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/relativePath"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string", "pattern": "^(feature|rule|diagnostic|handler):[^:]+$"},
+        "uniqueItems": true
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["fixtures", "goldens", "schemas"],
+      "properties": {
+        "fixtures": {"$ref": "#/$defs/artifactOwners"},
+        "goldens": {"$ref": "#/$defs/artifactOwners"},
+        "schemas": {"$ref": "#/$defs/artifactOwners"}
+      },
+      "additionalProperties": false
+    },
+    "coverageResources": {
+      "type": "object",
+      "required": ["fixtures", "goldens", "schemas"],
+      "properties": {
+        "fixtures": {"type": "array", "items": {"$ref": "#/$defs/relativePath"}, "uniqueItems": true},
+        "goldens": {"type": "array", "items": {"$ref": "#/$defs/relativePath"}, "uniqueItems": true},
+        "schemas": {"type": "array", "items": {"$ref": "#/$defs/relativePath"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["protocol", "resources", "artifact_roots", "features", "rules", "handlers", "diagnostics", "artifacts"],
+      "properties": {
+        "protocol": {"const": "hypodoc.coverage/v1"},
+        "resources": {"$ref": "#/$defs/coverageResources"},
+        "artifact_roots": {"$ref": "#/$defs/artifactRoots"},
+        "features": {"type": "object", "additionalProperties": {"$ref": "#/$defs/featureCoverage"}},
+        "rules": {"type": "object", "additionalProperties": {"$ref": "#/$defs/ruleCoverage"}},
+        "handlers": {"type": "object", "additionalProperties": {"$ref": "#/$defs/handlerCoverage"}},
+        "diagnostics": {"type": "object", "additionalProperties": {"$ref": "#/$defs/diagnosticCoverage"}},
+        "artifacts": {"$ref": "#/$defs/artifacts"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

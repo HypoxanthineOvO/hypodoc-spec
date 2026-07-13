@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hypodoc.dev/schemas/feature-registry.schema.json",
+  "type": "object",
+  "required": ["protocol", "spec_version", "ir_version", "diagnostics_version", "document", "profiles", "features", "rules", "coverage"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "protocol": {"const": "hypodoc.registry/v1"},
+    "spec_version": {"type": "string"},
+    "ir_version": {"const": "hypodoc.ir/v1"},
+    "diagnostics_version": {"const": "hypodoc.diagnostics/v1"},
+    "document": {
+      "type": "object",
+      "required": ["metadata", "compatibility"],
+      "properties": {
+        "metadata": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}},
+        "compatibility": {
+          "type": "object",
+          "required": ["metadata"],
+          "properties": {"metadata": {"type": "object", "additionalProperties": {"$ref": "#/$defs/compatibility"}}},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "guidance"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["implemented", "pending"]},
+          "guidance": {"$ref": "#/$defs/guidance"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "layer", "owner", "status", "syntax", "attributes", "compatibility", "constraints", "guidance"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+          "layer": {"type": "string"},
+          "owner": {"type": "string"},
+          "status": {"enum": ["implemented", "pending", "legacy", "rejected"]},
+          "syntax": {
+            "type": "object",
+            "required": ["kind", "canonical_class", "additional_classes", "allow_identifier"],
+            "properties": {
+              "kind": {"const": "pandoc_div"},
+              "canonical_class": {"type": "string"},
+              "additional_classes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "allow_identifier": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {"$ref": "#/$defs/feature_attribute"}
+          },
+          "compatibility": {"$ref": "#/$defs/feature_compatibility"},
+          "constraints": {"type": "array", "items": {"type": "object", "required": ["kind", "rule_id"]}},
+          "guidance": {"$ref": "#/$defs/guidance"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity"],
+        "properties": {
+          "id": {"type": "string"},
+          "code": {"type": "string"},
+          "canonical_code": {"type": "string"},
+          "compatibility_code": {"type": "string"},
+          "severity": {"const": "error"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage": {"$ref": "#/$defs/coverage_authority"}
+  },
+  "$defs": {
+    "coverage_resource_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?![\\/]).+$"
+      },
+      "uniqueItems": true
+    },
+    "coverage_authority": {
+      "type": "object",
+      "required": ["protocol", "resources", "handlers"],
+      "properties": {
+        "protocol": {"const": "hypodoc.coverage-authority/v1"},
+        "resources": {
+          "type": "object",
+          "required": ["fixtures", "goldens", "schemas"],
+          "properties": {
+            "fixtures": {"$ref": "#/$defs/coverage_resource_list"},
+            "goldens": {"$ref": "#/$defs/coverage_resource_list"},
+            "schemas": {"$ref": "#/$defs/coverage_resource_list"}
+          },
+          "additionalProperties": false
+        },
+        "handlers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "rules"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+              "category": {"enum": ["constraint", "service"]},
+              "rules": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1},
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "required": ["feature_id", "type", "required"],
+      "properties": {
+        "feature_id": {"type": "string"},
+        "type": {"enum": ["string", "enum"]},
+        "values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "default": {"type": "string"},
+        "required": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "feature_attribute": {
+      "type": "object",
+      "required": ["type", "required"],
+      "properties": {
+        "type": {"enum": ["string", "enum", "id_ref_list"]},
+        "values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "default": {"type": "string"},
+        "required": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "feature_compatibility": {
+      "type": "object",
+      "required": ["attributes"],
+      "properties": {
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/compatibility"}
+        },
+        "normalization": {
+          "type": "object",
+          "required": ["namespace", "accepted_shapes"],
+          "properties": {
+            "namespace": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]*/v[1-9][0-9]*$"
+            },
+            "accepted_shapes": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "decoder": {"$ref": "#/$defs/compatibility_decoder"}
+      },
+      "additionalProperties": false
+    },
+    "compatibility_decoder": {
+      "type": "object",
+      "required": ["id", "language", "rule_id", "renderer_namespace", "provenance_namespace", "canonical_attribute_order", "fields"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*/v[1-9][0-9]*$"},
+        "language": {"type": "string", "minLength": 1},
+        "rule_id": {"type": "string", "minLength": 1},
+        "renderer_namespace": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*/v[1-9][0-9]*$"},
+        "provenance_namespace": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*/v[1-9][0-9]*$"},
+        "canonical_attribute_order": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/decoder_field"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "decoder_field": {
+      "type": "object",
+      "required": ["type", "target"],
+      "properties": {
+        "type": {"enum": ["string", "stable_identifier", "boolean", "enum", "positive_decimal", "positive_integer", "table_kind", "columns"]},
+        "target": {"enum": ["identifier", "attribute", "renderer", "canonical_or_renderer"]},
+        "attribute": {"type": "string", "minLength": 1},
+        "sidecar_key": {"type": "string", "minLength": 1},
+        "values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "semantic_values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "renderer_values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "default": {"type": "string"},
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/decoder_field"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["kind", "rule_id", "namespace", "canonical_action"],
+      "properties": {
+        "kind": {"enum": ["renderer_hint", "alias"]},
+        "rule_id": {"type": "string"},
+        "namespace": {"type": "string"},
+        "canonical_action": {"enum": ["remove", "replace"]},
+        "canonical_field": {"type": "string"},
+        "accepted_values": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "value_map": {"type": "object", "additionalProperties": {"type": "string"}},
+        "accept_any_string": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "guidance": {
+      "type": "object",
+      "required": ["use_when", "not_when", "contrast_with"],
+      "properties": {
+        "use_when": {"type": "string", "minLength": 1},
+        "not_when": {"type": "string", "minLength": 1},
+        "contrast_with": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

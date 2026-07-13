@@ -1,0 +1,7 @@
+---
+title: [unterminated
+---
+
+::: {.question}
+Prompt.
+:::

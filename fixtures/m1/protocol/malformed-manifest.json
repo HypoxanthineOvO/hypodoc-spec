@@ -1,0 +1,4 @@
+{
+  "protocol": "hypodoc.fixture-manifest/v1",
+  "cases": "cases must be an array"
+}

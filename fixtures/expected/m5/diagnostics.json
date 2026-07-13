@@ -1,0 +1,106 @@
+{
+  "missing-id": {
+    "code": "IDENTIFIER_REQUIRED",
+    "rule_id": "surface.identifier.required",
+    "severity": "error",
+    "line": 1,
+    "repair_kind": "replace"
+  },
+  "missing-table": {
+    "code": "CARDINALITY_INVALID",
+    "rule_id": "structure.cardinality.valid",
+    "severity": "error",
+    "line": 1,
+    "repair_kind": "none"
+  },
+  "multiple-tables": {
+    "code": "CARDINALITY_INVALID",
+    "rule_id": "structure.cardinality.valid",
+    "severity": "error",
+    "line": 1,
+    "repair_kind": "none"
+  },
+  "extra-block": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error",
+    "line": 1,
+    "repair_kind": "none"
+  },
+  "invalid-kind": {
+    "code": "ATTRIBUTE_VALUE_INVALID",
+    "rule_id": "surface.attribute.value",
+    "severity": "error",
+    "line": 1,
+    "repair_kind": "replace"
+  },
+  "strict-yaml-config": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error",
+    "line": 2,
+    "repair_kind": "remove"
+  },
+  "unknown-legacy-key": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.table.yaml",
+    "severity": "error",
+    "line": 2,
+    "repair_kind": "remove"
+  },
+  "unknown-legacy-value": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.table.yaml",
+    "severity": "error",
+    "line": 2,
+    "repair_kind": "remove"
+  },
+  "malformed-legacy-config": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.table.yaml",
+    "severity": "error",
+    "line": 2,
+    "repair_kind": "remove"
+  },
+  "extra-legacy-config": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error",
+    "line": 8,
+    "repair_kind": "remove"
+  },
+  "non-leading-legacy-config": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error",
+    "line": 6,
+    "repair_kind": "remove"
+  },
+  "non-yaml-leading-config": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error",
+    "line": 2,
+    "repair_kind": "remove"
+  },
+  "conformance-missing-table": {
+    "code": "CARDINALITY_INVALID",
+    "rule_id": "structure.cardinality.valid",
+    "severity": "error"
+  },
+  "conformance-strict-yaml-config": {
+    "code": "CONTENT_MODEL_INVALID",
+    "rule_id": "structure.content.valid",
+    "severity": "error"
+  },
+  "conformance-unknown-legacy-key": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.table.yaml",
+    "severity": "error"
+  },
+  "conformance-malformed-legacy-config": {
+    "code": "COMPATIBILITY_VALUE_UNSUPPORTED",
+    "rule_id": "compatibility.table.yaml",
+    "severity": "error"
+  }
+}

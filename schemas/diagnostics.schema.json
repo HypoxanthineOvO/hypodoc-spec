@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hypodoc.dev/schemas/diagnostics.schema.json",
+  "type": "object",
+  "required": ["protocol", "diagnostics"],
+  "properties": {
+    "protocol": {"const": "hypodoc.diagnostics/v1"},
+    "diagnostics": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/diagnostic"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "required": ["code", "rule_id", "severity", "source_range", "actual", "expected", "repair"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "rule_id": {"type": "string"},
+        "severity": {"const": "error"},
+        "source_range": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["start", "end"],
+              "properties": {
+                "start": {"$ref": "#/$defs/position"},
+                "end": {"$ref": "#/$defs/position"}
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "actual": {},
+        "expected": {},
+        "repair": {
+          "type": "object",
+          "required": ["kind", "replacement"],
+          "properties": {
+            "kind": {"enum": ["remove", "replace", "none"]},
+            "replacement": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "required": ["byte_offset", "line", "column"],
+      "properties": {
+        "byte_offset": {"type": "integer", "minimum": 0},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

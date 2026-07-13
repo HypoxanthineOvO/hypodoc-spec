@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "protocol": "hypodoc.surface-ledger/v1",
+  "m3_migrations": {
+    "metadata_aliases": {
+      "document_type": "profile",
+      "documentclass": "profile"
+    },
+    "document_renderer_hints": ["theme", "answer_mode", "layout", "palette", "aspectratio", "footline", "logo"],
+    "node_renderer_hints": {
+      "question,hint,answer,solution,qa": ["style"],
+      "figure": ["width", "placement"]
+    },
+    "pending_features": ["table"]
+  },
+  "m4_assessment": {
+    "canonical_features": ["qa", "question", "choices", "choice", "hint", "answer", "solution"],
+    "stable_identifier_fields": ["qa.source_id", "choice.source_id"],
+    "typed_reference_fields": ["answer.attributes.choices"],
+    "legacy_open_association": "compatibility_only_when_unambiguous",
+    "legacy_open_namespace": "hypodoc.assessment-compatibility/v1",
+    "legacy_open_generated_identity": {
+      "pattern": "legacy-qa-<positive-integer>",
+      "order": "one-based qa assessment ordinal in document source order",
+      "collision_policy": "lowest unused positive integer"
+    }
+  },
+  "baselines": {
+    "S0": {
+      "owner": "HypoDoc-Spec",
+      "repository": "HypoDoc-Spec",
+      "commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence_root": "spec/hypodoc-markdown.md",
+      "evidence_sha256": "602461c037cf0a9650205161d6801b52f75686194d7b297f8e951d33e99837f9"
+    },
+    "L0": {
+      "owner": "Hypo-LaTeX",
+      "repository": "Hypo-LaTeX",
+      "commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence_root": "src/hypolatex/resources/filters/hypolatex.lua",
+      "evidence_sha256": "f353f08790bf8b4e69b534ff2454fcb73ce88278d95e17a7e586ee305bcc0241"
+    }
+  },
+  "surfaces": [
+    {
+      "id": "S0.metadata.document",
+      "layer": "S0",
+      "surface": "metadata:title,subtitle,author,date",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Document Model"}]
+    },
+    {
+      "id": "S0.metadata.renderer-advisory",
+      "layer": "S0",
+      "surface": "metadata:theme,answer_mode",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Document Model"}]
+    },
+    {
+      "id": "S0.directive.callouts",
+      "layer": "S0",
+      "surface": "directive:note,tip,warning,summary; attribute:title",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Callouts"}]
+    },
+    {
+      "id": "S0.directive.project",
+      "layer": "S0",
+      "surface": "directive:objective,info,task,requirement,deliverable,checklist,rubric; attribute:title",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Project And Teaching Blocks"}]
+    },
+    {
+      "id": "S0.directive.question",
+      "layer": "S0",
+      "surface": "directive:question; attributes:title,label,numbered",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m1",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Review Questions"}]
+    },
+    {
+      "id": "S0.directive.question-style",
+      "layer": "S0",
+      "surface": "question.attribute:style; values:outline,card,plain",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Canonical question styles"}]
+    },
+    {
+      "id": "S0.compat.question-style-aliases",
+      "layer": "S0",
+      "surface": "question.attribute:style; aliases:text,inline",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "compatibility_alias",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Compatibility aliases"}]
+    },
+    {
+      "id": "S0.directive.answer-set",
+      "layer": "S0",
+      "surface": "directive:hint,answer,solution,qa; attribute:title",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Review Questions"}]
+    },
+    {
+      "id": "S0.profile.answer-visibility",
+      "layer": "S0",
+      "surface": "answer_mode:student,review,teacher",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Answer Modes"}]
+    },
+    {
+      "id": "S0.assessment.stable-choice-references",
+      "layer": "S0",
+      "surface": "directive:qa,choices,choice,answer; qa.kind:open,single-choice,multiple-choice; answer.choices:ordered stable choice IDs",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m4",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Assessment Items"}]
+    },
+    {
+      "id": "S0.compat.assessment-open",
+      "layer": "S0",
+      "surface": "legacy grouped or ungrouped open question/answer/solution",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m4_compatibility",
+      "migration_class": "compatibility_normalization",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Assessment Compatibility"}]
+    },
+    {
+      "id": "S0.directive.figure",
+      "layer": "S0",
+      "surface": "directive:figure; attributes:src,caption,label,width,placement",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3_core_and_compatibility",
+      "migration_class": "mixed_core_and_renderer_extension",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Figures"}]
+    },
+    {
+      "id": "S0.directive.table",
+      "layer": "S0",
+      "surface": "directive:table; yaml:type,long,density,width,caption,label,header,striped,columns",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m5_core_and_compatibility",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Controlled Tables"}]
+    },
+    {
+      "id": "S0.table.values",
+      "layer": "S0",
+      "surface": "table.type:default,comparison,checklist,rubric,cheatsheet,compact,long; density:compact,normal,comfortable; column:align,width,weight",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m5_compatibility",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Supported table config keys"}]
+    },
+    {
+      "id": "S0.table.alignment.left",
+      "layer": "S0",
+      "surface": "table.column.align:left",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m5_compatibility",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Column config supports align"}]
+    },
+    {
+      "id": "S0.table.alignment.center",
+      "layer": "S0",
+      "surface": "table.column.align:center",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m5_compatibility",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Column config supports align"}]
+    },
+    {
+      "id": "S0.table.alignment.right",
+      "layer": "S0",
+      "surface": "table.column.align:right",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m5_compatibility",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Column config supports align"}]
+    },
+    {
+      "id": "S0.directive.ref",
+      "layer": "S0",
+      "surface": "directive:ref; attribute:target",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m3",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "References"}]
+    },
+    {
+      "id": "S0.invariant.markdown",
+      "layer": "S0",
+      "surface": "ordinary Markdown and opaque CodeBlock payload",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m1",
+      "migration_class": "canonical_core",
+      "baseline_commit": "092ce92a63cd9a0da5802a820b655b9b54fb8591",
+      "evidence": [{"path": "spec/hypodoc-markdown.md", "anchor": "Compatibility Expectations"}]
+    },
+    {
+      "id": "L0.directive.inventory",
+      "layer": "L0",
+      "surface": "directive:note,tip,warning,summary,question,hint,answer,solution,qa,objective,info,task,requirement,deliverable,checklist,rubric,figure,ref,table",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_except_pending_table",
+      "migration_class": "renderer_implementation",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "local supported"}]
+    },
+    {
+      "id": "L0.compat.question-style-text",
+      "layer": "L0",
+      "surface": "question.attribute:style=text",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "compatibility_alias",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [
+        {"path": "docs/semantic-modules.md", "anchor": "style=\"text\""},
+        {"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "normalize_question_style"}
+      ]
+    },
+    {
+      "id": "L0.compat.question-style-inline",
+      "layer": "L0",
+      "surface": "question.attribute:style=inline",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "compatibility_alias",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "docs/c3-authoring.md", "anchor": "style=\"inline\""}]
+    },
+    {
+      "id": "L0.renderer.question-style",
+      "layer": "L0",
+      "surface": "question.style:outline,card,plain",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "normalize_question_style"}]
+    },
+    {
+      "id": "L0.renderer.figure",
+      "layer": "L0",
+      "surface": "figure.width,figure.placement and placement aliases:fixed,here,float",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "normalize_figure_width / normalize_figure_placement"}]
+    },
+    {
+      "id": "L0.renderer.table",
+      "layer": "L0",
+      "surface": "controlled table YAML and Div attributes",
+      "owner": "Hypo-LaTeX",
+      "status": "pending_m5",
+      "migration_class": "legacy_compatibility_decoder",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "table_config"}]
+    },
+    {
+      "id": "L0.renderer.cheatsheet",
+      "layer": "L0",
+      "surface": "directive:cheatsheet-grid,cheatsheet-cell; grid:columns,gap; cell:type,title,priority,span,keep",
+      "owner": "Hypo-LaTeX",
+      "status": "deferred",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "render_cheatsheet_grid / render_cheatsheet_cell"}]
+    },
+    {
+      "id": "L0.renderer.document-options",
+      "layer": "L0",
+      "surface": "metadata:theme,answer_mode,document_type,documentclass,layout,palette,aspectratio,footline,logo",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "legacy_renderer_extension",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/document_options.py", "anchor": "DocumentOptions"}]
+    },
+    {
+      "id": "L0.profile.book",
+      "layer": "L0",
+      "surface": "document_type:book",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_profile",
+      "migration_class": "renderer_profile",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/document_options.py", "anchor": "SUPPORTED_DOCUMENT_TYPES"}]
+    },
+    {
+      "id": "L0.profile.article",
+      "layer": "L0",
+      "surface": "document_type:article",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_profile",
+      "migration_class": "renderer_profile",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/document_options.py", "anchor": "SUPPORTED_DOCUMENT_TYPES"}]
+    },
+    {
+      "id": "L0.profile.beamer",
+      "layer": "L0",
+      "surface": "document_type:beamer",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_profile",
+      "migration_class": "renderer_profile",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/document_options.py", "anchor": "SUPPORTED_DOCUMENT_TYPES"}]
+    },
+    {
+      "id": "L0.renderer.document-type-aliases",
+      "layer": "L0",
+      "surface": "document_type aliases:longform,tutorial,manual,handbook,handout,short,presentation,slides",
+      "owner": "Hypo-LaTeX",
+      "status": "implemented_m3_compatibility",
+      "migration_class": "compatibility_alias",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/document_options.py", "anchor": "validate_document_type"}]
+    },
+    {
+      "id": "L0.renderer.output",
+      "layer": "L0",
+      "surface": "LaTeX/PDF conversion, themes, answer projection and Beamer output",
+      "owner": "Hypo-LaTeX",
+      "status": "out_of_scope",
+      "migration_class": "renderer_only",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/convert.py", "anchor": "convert_markdown"}]
+    },
+    {
+      "id": "L0.invariant.codeblock",
+      "layer": "L0",
+      "surface": "CodeBlock text, language class, attributes and whitespace",
+      "owner": "HypoDoc-Spec",
+      "status": "implemented_m1_opaque",
+      "migration_class": "canonical_core",
+      "baseline_commit": "0c8d80eced5b9ff397d5644f531051c9247033d8",
+      "evidence": [{"path": "src/hypolatex/resources/filters/hypolatex.lua", "anchor": "raw_code_block_environment"}]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "hypodoc.m3-core-cases/v1",
+  "cases": [
+    {"feature": "note", "source": "::: {.note title=\"Notice\"}\nBody.\n:::\n", "attributes": {"title": "Notice"}},
+    {"feature": "tip", "source": "::: {.tip title=\"Tip\"}\nBody.\n:::\n", "attributes": {"title": "Tip"}},
+    {"feature": "warning", "source": "::: {.warning title=\"Warning\"}\nBody.\n:::\n", "attributes": {"title": "Warning"}},
+    {"feature": "summary", "source": "::: {.summary title=\"Summary\"}\nBody.\n:::\n", "attributes": {"title": "Summary"}},
+    {"feature": "objective", "source": "::: {.objective title=\"Objective\"}\nBody.\n:::\n", "attributes": {"title": "Objective"}},
+    {"feature": "info", "source": "::: {.info title=\"Info\"}\nBody.\n:::\n", "attributes": {"title": "Info"}},
+    {"feature": "task", "source": "::: {.task title=\"Task\"}\nBody.\n:::\n", "attributes": {"title": "Task"}},
+    {"feature": "requirement", "source": "::: {.requirement title=\"Requirement\"}\nBody.\n:::\n", "attributes": {"title": "Requirement"}},
+    {"feature": "deliverable", "source": "::: {.deliverable title=\"Deliverable\"}\nBody.\n:::\n", "attributes": {"title": "Deliverable"}},
+    {"feature": "checklist", "source": "::: {.checklist title=\"Checklist\"}\n- [ ] Item\n:::\n", "attributes": {"title": "Checklist"}},
+    {"feature": "rubric", "source": "::: {.rubric title=\"Rubric\"}\nBody.\n:::\n", "attributes": {"title": "Rubric"}},
+    {"feature": "question", "source": "::: {.question title=\"Question\" label=\"q:one\" numbered=\"true\"}\nBody.\n:::\n", "attributes": {"title": "Question", "label": "q:one", "numbered": "true"}},
+    {"feature": "hint", "source": "::: {.hint title=\"Hint\"}\nBody.\n:::\n", "attributes": {"title": "Hint"}},
+    {"feature": "answer", "source": ":::: {.qa #q-answer kind=\"open\"}\n::: {.question}\nPrompt.\n:::\n::: {.answer title=\"Answer\"}\nBody.\n:::\n::::\n", "attributes": {"title": "Answer"}},
+    {"feature": "solution", "source": ":::: {.qa #q-solution kind=\"open\"}\n::: {.question}\nPrompt.\n:::\n::: {.solution title=\"Solution\"}\nBody.\n:::\n::::\n", "attributes": {"title": "Solution"}},
+    {"feature": "qa", "source": ":::: {.qa #q-worked kind=\"open\" title=\"Worked example\"}\n::: {.question title=\"Question\"}\nBody.\n:::\n::::\n", "attributes": {"title": "Worked example", "kind": "open"}},
+    {"feature": "figure", "source": "::: {.figure src=\"figure.png\" caption=\"A figure\" label=\"fig:one\"}\n:::\n", "attributes": {"src": "figure.png", "caption": "A figure", "label": "fig:one"}},
+    {"feature": "ref", "source": "::: {.figure src=\"figure.png\" label=\"fig:one\"}\n:::\n\n::: {.ref target=\"fig:one\"}\n:::\n", "attributes": {"target": "fig:one"}}
+  ]
+}

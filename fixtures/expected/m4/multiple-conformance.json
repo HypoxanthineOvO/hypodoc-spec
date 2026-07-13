@@ -1,0 +1,5 @@
+{
+  "protocol": "hypodoc.ir/v1",
+  "validation_mode": "canonical",
+  "features_used": ["answer", "choice", "choices", "qa", "question", "solution"]
+}

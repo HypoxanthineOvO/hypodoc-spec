@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hypodoc.dev/schemas/ir.schema.json",
+  "type": "object",
+  "required": ["protocol", "spec_version", "ir_version", "registry_version", "registry_digest", "pandoc_version", "pandoc_api_version", "validation_mode", "source_name", "source_sha256", "source_digest", "profile", "features_used", "document", "semantic_nodes", "compatibility_extensions"],
+  "properties": {
+    "protocol": {"const": "hypodoc.ir/v1"},
+    "spec_version": {"type": "string"},
+    "ir_version": {"const": "hypodoc.ir/v1"},
+    "registry_version": {"const": "hypodoc.registry/v1"},
+    "registry_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "pandoc_version": {"const": "3.10"},
+    "pandoc_api_version": {"const": [1, 23, 1, 2]},
+    "validation_mode": {"enum": ["canonical", "compatibility"]},
+    "source_name": {"type": "string", "minLength": 1, "not": {"pattern": "^(?:/|[A-Za-z]:[\\\\/])"}},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "profile": {"enum": ["core", "book", "article", "beamer"]},
+    "features_used": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "document": {
+      "type": "object",
+      "required": ["pandoc-api-version", "meta", "blocks"],
+      "properties": {
+        "pandoc-api-version": {"const": [1, 23, 1, 2]},
+        "meta": {"type": "object"},
+        "blocks": {"type": "array"}
+      },
+      "additionalProperties": false
+    },
+    "semantic_nodes": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9.-]*@/blocks/[0-9]+(?:/c/1/[0-9]+)*$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["feature_id", "ast_path", "attributes"],
+        "properties": {
+          "feature_id": {"type": "string"},
+          "ast_path": {"type": "string", "pattern": "^/blocks/"},
+          "source_id": {"type": "string", "minLength": 1},
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {"type": "string"},
+                {"type": "array", "items": {"type": "string", "minLength": 1}}
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compatibility_extensions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^(?:document|[a-z][a-z0-9.-]*@/blocks/[0-9]+(?:/c/1/[0-9]+)*)$"},
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {"pattern": "^[a-z][a-z0-9.-]*/v[1-9][0-9]*$"},
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

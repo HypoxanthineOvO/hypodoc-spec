@@ -1,0 +1,11 @@
+{
+  "protocol": "hypodoc.negotiation/v1",
+  "compatible": true,
+  "exit_code": 0,
+  "stage": "complete",
+  "code": null,
+  "renderer": "m3-test-renderer",
+  "renderer_version": "1.0.0",
+  "actual": null,
+  "expected": null
+}

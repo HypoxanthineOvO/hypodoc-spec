@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "3.10",
+  "pandoc_api_version": [1, 23, 1, 2],
+  "platform": "linux-amd64",
+  "archive": "pandoc-3.10-linux-amd64.tar.gz",
+  "url": "https://github.com/jgm/pandoc/releases/download/3.10/pandoc-3.10-linux-amd64.tar.gz",
+  "sha256": "e0f8af62d0f267d22baa5bcefe6d5dda3a097ccc60de794b759fe03159923244",
+  "binary": "bin/pandoc"
+}
