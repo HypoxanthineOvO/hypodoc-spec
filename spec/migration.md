@@ -9,8 +9,12 @@ registry remains the semantic authority.
 ```
 <!-- hypodoc-registry-facts:end -->
 
-The Python candidate is `hypodoc==0.2.0rc1`; Pandoc is pinned to `3.10` and API
-`[1,23,1,2]`. The IR protocol deliberately remains `hypodoc.ir/v1`.
+The executable reference migration validator is `hypodoc==0.2.0rc1`; Pandoc is
+pinned to `3.10` and API `[1,23,1,2]` so its normalization and diagnostics are
+deterministic. The reference IR protocol deliberately remains
+`hypodoc.ir/v1`. Independent migration tools need not ship this toolchain, but
+they must compare their claimed behavior with its versioned fixtures and
+reference outputs.
 
 ## Migration Order
 
@@ -28,5 +32,5 @@ provenance. They never become canonical semantic attributes. Generic fenced
 CodeBlocks remain opaque, including their text, whitespace, and attributes.
 
 This candidate does not guarantee renderer layout, PDF output, TeX behavior,
-or Hypo-LaTeX compatibility. Those checks belong to downstream evaluation, and
+or renderer compatibility. Those checks belong to downstream evaluation, and
 stable adoption remains blocked until that evaluation is complete.

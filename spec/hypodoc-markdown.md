@@ -16,7 +16,7 @@ define HypoDoc semantics.
 
 The Python candidate distribution is `hypodoc==0.2.0rc1`. It requires Pandoc
 `3.10` with API `[1,23,1,2]`. Candidate status does not imply stable status,
-renderer conformance, PDF fidelity, TeX correctness, or Hypo-LaTeX validation.
+renderer conformance, PDF fidelity, or TeX correctness validation.
 
 ## Goals
 

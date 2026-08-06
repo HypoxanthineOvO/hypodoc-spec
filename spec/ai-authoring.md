@@ -10,8 +10,11 @@ machine authority for every directive.
 ```
 <!-- hypodoc-registry-facts:end -->
 
-The runtime candidate is `hypodoc==0.2.0rc1`, with IR `hypodoc.ir/v1` and
-Pandoc `3.10` / API `[1,23,1,2]`.
+The executable reference validator is `hypodoc==0.2.0rc1`, with reference IR
+`hypodoc.ir/v1` and Pandoc `3.10` / API `[1,23,1,2]`. These versions fix the
+authoring oracle used to generate diagnostics and conformance evidence; an
+independent authoring application may use another runtime when it proves the
+claimed behavior against that evidence.
 
 ## Authoring Rules
 
@@ -31,4 +34,5 @@ Pandoc `3.10` / API `[1,23,1,2]`.
   directives, attributes, profiles, features, or protocol versions.
 
 AI output targets the semantic candidate only. It must not claim stable status
-or renderer, PDF, TeX, or Hypo-LaTeX verification.
+or renderer, PDF, or TeX verification. Passing a renderer's private
+AST or preview does not by itself establish reference conformance.

@@ -1,7 +1,9 @@
 # HypoDoc Renderer Consumer Contract 0.2.0-rc.1
 
 This contract defines how a downstream renderer evaluates a HypoDoc candidate
-without becoming a second semantic authority.
+without becoming a second semantic authority. It supports both consumers of
+the executable reference IR and independent runtimes validated against the
+reference conformance evidence.
 
 <!-- hypodoc-registry-facts:start -->
 ```json
@@ -9,18 +11,38 @@ without becoming a second semantic authority.
 ```
 <!-- hypodoc-registry-facts:end -->
 
-The consumer evaluates Spec `0.2.0-rc.1`, Python distribution `0.2.0rc1`, IR
-`hypodoc.ir/v1`, Pandoc `3.10`, and Pandoc API `[1,23,1,2]`.
+The executable reference pipeline evaluates Spec `0.2.0-rc.1` with Python
+distribution `0.2.0rc1`, IR `hypodoc.ir/v1`, Pandoc `3.10`, and Pandoc API
+`[1,23,1,2]`. These exact versions define the reference oracle; they do not
+require every independent renderer runtime to distribute or invoke Python and
+Pandoc.
+
+## Integration Modes
+
+A renderer may use either integration mode:
+
+1. **Reference IR consumer.** Run or consume output from the pinned reference
+   pipeline, negotiate `hypodoc.ir/v1`, and follow the requirements below.
+2. **Independent implementation.** Parse and validate HypoDoc using another
+   runtime, then demonstrate the claimed syntax, semantics, normalization, and
+   diagnostics against the versioned fixtures and reference outputs. Its own
+   internal representation is renderer-owned and must not be called
+   `hypodoc.ir/v1` unless it satisfies the complete IR schema.
 
 ## Required Consumer Behavior
 
-1. Declare `hypodoc.capability/v1` with renderer identity, renderer version,
-   accepted Spec range, IR versions, Pandoc API versions, profiles, features,
-   and extensions.
-2. Negotiate before rendering. Unsupported schema, Spec, IR, Pandoc API,
-   profile, or feature subsets fail closed in the runtime-defined order.
-3. Treat `document` and `semantic_nodes` as canonical semantics. Treat
-   `compatibility_extensions` only as namespaced, optional compatibility data.
+1. Declare the accepted Spec range, profiles, features, and extensions. A
+   reference IR consumer additionally declares `hypodoc.capability/v1`, IR
+   versions, and Pandoc API versions.
+2. Validate compatibility before rendering. A reference IR consumer uses the
+   defined negotiation order. An independent implementation must provide an
+   equivalent fail-closed boundary for unsupported Spec, profile, feature, and
+   extension subsets.
+3. A reference IR consumer treats `document` and `semantic_nodes` as canonical
+   semantics and `compatibility_extensions` only as namespaced, optional data.
+   An independent implementation compares a documented semantic projection to
+   those reference results instead of treating its private AST as new shared
+   authority.
 4. Preserve source order, arbitrary choice blocks, CodeBlock opacity, stable
    symbols, and structured answer references. Renderer-generated labels do not
    enter semantic identity.
@@ -28,5 +50,6 @@ The consumer evaluates Spec `0.2.0-rc.1`, Python distribution `0.2.0rc1`, IR
    TeX implementation in the renderer repository.
 
 The registry digest binds the exact semantic authority consumed. A downstream
-project must record its own runtime, renderer, PDF, and TeX evidence; this
-candidate bundle intentionally records none. Stable status remains blocked.
+project must record its integration mode, reference fixture or IR evidence,
+runtime, renderer, PDF, and TeX evidence as applicable; this candidate bundle
+intentionally records none. Stable status remains blocked.
